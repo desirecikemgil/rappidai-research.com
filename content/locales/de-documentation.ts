@@ -154,8 +154,8 @@ export const deDocumentationTranslations: Readonly<Record<string, string>> = {
     "Eine künftige Veröffentlichung erfordert ausdrückliche Artefaktbedingungen und eine Prüfung der Pflichten aus Ausgangsmodellen und Daten.",
   "Website documentation and links": "Website-Dokumentation und Links",
   "What can be used today?": "Was ist heute verfügbar?",
-  "Ghost v0.3.0 is a released experimental runtime. Replay publishes execution-recording and restore tooling. The two Quantum pilots have public GGUF files with restricted reuse rights. Sentinel and Echelon have no trained public release; their repositories document infrastructure and planned work.":
-    "Ghost v0.3.0 ist eine veröffentlichte experimentelle Security-Runtime. Replay stellt Werkzeuge zur Ausführungsaufzeichnung und Wiederherstellung bereit. Für die beiden Quantum-Pilotmodelle sind GGUF-Dateien mit eingeschränkten Nutzungsrechten öffentlich. Von Sentinel und Echelon gibt es kein trainiertes öffentliches Release; ihre Repositories dokumentieren Infrastruktur und geplante Arbeiten.",
+  "Ghost v0.3.0 is a released experimental runtime. Replay publishes execution-recording and restore tooling. The two Quantum pilots have public GGUF files with restricted reuse rights. Quantum Sentinel Alpha has development results and is awaiting weight release clearance. Echelon remains a separate research effort.":
+    "Ghost v0.3.0 ist eine veröffentlichte experimentelle Security-Runtime. Replay stellt Werkzeuge zur Ausführungsaufzeichnung und Wiederherstellung bereit. Für die beiden Quantum-Pilotmodelle sind GGUF-Dateien mit eingeschränkten Nutzungsrechten öffentlich. Für Quantum Sentinel Alpha liegen Entwicklungsergebnisse vor. Die Freigabe der Modellgewichte steht aus. Echelon bleibt eine eigenständige Forschungslinie.",
   "Has Sentinel-Alpha been trained or benchmarked?":
     "Wurde Sentinel-Alpha trainiert oder evaluiert?",
   "No. The reviewed repository records Phase 0, an evaluation harness and public synthetic cases. The Qwen3.5-4B/9B comparison has not run. No foundation is frozen, no training source is approved and no trained adapter exists.":

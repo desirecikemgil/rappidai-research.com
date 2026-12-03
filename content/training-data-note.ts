@@ -10,7 +10,7 @@ export const trainingDataNote = {
   slug: "from-audited-records-to-approved-training-data",
   title: "From Audited Records to Approved Training Data",
   summary:
-    "How Sentinel Garden grew to 3,427 audited records, why fixes spread over several commits were the hardest part, how 535 repositories were reviewed and approved, and why Quantum Sentinel Alpha now has 1,871 approved training examples but no trained model yet.",
+    "A November 2026 account of how Sentinel Garden reached 3,427 audited records, 535 reviewed and approved repositories and 1,871 approved examples ahead of model training.",
   kindLabel: "Research note",
   category: "AI security / training data",
   status: "published",
@@ -21,7 +21,7 @@ export const trainingDataNote = {
   doi: null,
   href: "/resources/publications/from-audited-records-to-approved-training-data",
   notice:
-    "This note is an engineering report on Sentinel Garden v2 and v3 and the training authorization at Sentinel revision cec6f96. It reports dataset counts, rights-review results and code-review findings. The approvals are decisions of the project owner, not legal opinions. No model has been trained or evaluated, and the manual quality sample was reviewed by the implementing AI engineering assistant rather than an authorized reviewer. Code examples are simplified and written for this note.",
+    "This note is an engineering report on Sentinel Garden v2 and v3 and the training authorization at Sentinel revision cec6f96. It reports dataset counts, rights-review results and code-review findings. The approvals are decisions of the project owner, not legal opinions. At that revision no model had been trained or evaluated, and the manual quality sample was reviewed by the implementing AI engineering assistant rather than an authorized reviewer. Code examples are simplified and written for this note.",
   sources: [
     { label: "Garden v2", url: sentinelResearchLinks.gardenV2 },
     { label: "Garden v3", url: sentinelResearchLinks.gardenV3 },

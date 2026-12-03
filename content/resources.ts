@@ -711,7 +711,7 @@ export const faqEntries = [
   {
     question: "What can be used today?",
     answer:
-      "Ghost v0.3.0 is a released experimental runtime. Replay publishes execution-recording and restore tooling. The two Quantum pilots have public GGUF files with restricted reuse rights. Sentinel and Echelon have no trained public release; their repositories document infrastructure and planned work.",
+      "Ghost v0.3.0 is a released experimental runtime. Replay publishes execution-recording and restore tooling. The two Quantum pilots have public GGUF files with restricted reuse rights. Quantum Sentinel Alpha has development results and is awaiting weight release clearance. Echelon remains a separate research effort.",
   },
   {
     question: "Has Quantum Sentinel Alpha been trained and evaluated?",
