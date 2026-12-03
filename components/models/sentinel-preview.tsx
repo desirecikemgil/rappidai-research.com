@@ -364,14 +364,14 @@ export function SentinelPreview({ locale }: { locale: Locale }) {
       <section className={`page-shell ${styles.section}`} id="research">
         <div className={styles.sectionHeading}>
           <h2>{tr(locale, ["Research findings", "Forschungsergebnisse"])}</h2>
-          <p id="roadmap">
+          <p>
             {tr(locale, [
               "Early fine-tuning exposed large changes in recall and false alarms between checkpoints. Decision-weighted training improved the measured operating point. Subsequent checkpoint averaging, pairwise ranking and a lower learning rate did not replace the E2 reference under the recorded criteria.",
               "Die ersten Trainingsläufe zeigten starke Schwankungen bei Recall und Fehlalarmen zwischen Checkpoints. Die stärkere Gewichtung der Entscheidung verbesserte den gemessenen Arbeitspunkt. Checkpoint-Mittelung, paarweises Ranking und eine niedrigere Lernrate erfüllten die festgelegten Kriterien für einen Wechsel von E2 nicht.",
             ])}
           </p>
         </div>
-        <p className={styles.statement}>
+        <p className={styles.statement} id="roadmap">
           {tr(locale, [
             "DSO1 and DSO2 investigated score ranking, region-first supervision and the role of context. Sentinel Garden v7 continues this research separately. Its experiments do not change the selected checkpoint or the reported Alpha results.",
             "DSO1 und DSO2 untersuchten die Rangfolge der Scores, Supervision mit vorangestellten Codebereichen und die Rolle des Kontexts. Sentinel Garden v7 führt diese Forschung separat weiter. Die Experimente ändern weder den ausgewählten Checkpoint noch die hier berichteten Alpha-Ergebnisse.",
