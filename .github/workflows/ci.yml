@@ -79,8 +79,30 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
+      - name: Install the pinned Chrome Headless Shell
+        run: |
+          browser_version="$(node <<'JS'
+          const { readFileSync } = require("node:fs");
+          const { createRequire } = require("node:module");
+          const { dirname, join } = require("node:path");
+          const fromTest = createRequire(require.resolve("@playwright/test/package.json"));
+          const fromPlaywright = createRequire(fromTest.resolve("playwright/package.json"));
+          const registry = join(dirname(fromPlaywright.resolve("playwright-core/package.json")), "browsers.json");
+          const { browsers } = JSON.parse(readFileSync(registry, "utf8"));
+          const version = browsers.find(({ name }) => name === "chromium-headless-shell")?.browserVersion;
+          if (!/^\d+\.\d+\.\d+\.\d+$/.test(version)) {
+            throw new Error("Missing Chrome Headless Shell version in Playwright");
+          }
+          process.stdout.write(version);
+          JS
+          )"
+          curl --fail --location --silent --show-error --retry 2 --connect-timeout 15 --max-time 120 \
+            --output "$RUNNER_TEMP/chrome-headless-shell.zip" \
+            "https://storage.googleapis.com/chrome-for-testing-public/$browser_version/linux64/chrome-headless-shell-linux64.zip"
+          unzip -q "$RUNNER_TEMP/chrome-headless-shell.zip" -d "$RUNNER_TEMP"
+          chromium="$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell"
+          test -x "$chromium"
+          printf 'PLAYWRIGHT_CHROMIUM_EXECUTABLE=%s\n' "$chromium" >> "$GITHUB_ENV"
 
       - name: Run browser and accessibility tests
         run: pnpm test:e2e
