@@ -179,8 +179,8 @@ export const deDocumentationTranslations: Readonly<Record<string, string>> = {
     "Das frühere Alpha-Ziel für Oktober 2026 ist verstrichen. Das geprüfte Repository befindet sich weiterhin in Phase 0; ein neuer Veröffentlichungstermin ist nicht angekündigt. Quantum Sentinel 1.0 bleibt ein späterer Meilenstein.",
   "Training objectives for Alpha": "Trainingsziele für Alpha",
   "No revised date announced": "Kein neuer Termin angekündigt",
-  "Quantum Sentinel-Alpha: Phase 0 security-model development, evaluation infrastructure, foundation candidates and planned local inference. No trained release is available.":
-    "Quantum Sentinel-Alpha: Entwicklung in Phase 0 mit Evaluationsinfrastruktur, Kandidaten für das Ausgangsmodell und geplanter lokaler Inferenz. Ein trainiertes Release liegt nicht vor.",
+  "Quantum Sentinel Alpha: Phase 0 security-model development, evaluation infrastructure, foundation candidates and planned local inference. No trained release is available.":
+    "Quantum Sentinel Alpha: Entwicklung in Phase 0 mit Evaluationsinfrastruktur, Kandidaten für das Ausgangsmodell und geplanter lokaler Inferenz. Ein trainiertes Release liegt nicht vor.",
   "Source-linked research on Ghost agent security, Sentinel evaluation infrastructure, Quantum pilot results and the Echelon pipeline.":
     "Forschung mit verlinkten Quellen zu Ghost-Agentensicherheit, Sentinels Evaluationsinfrastruktur, Quantum-Pilotergebnissen und der Echelon-Pipeline.",
   "Reproduce Ghost checks, inspect Sentinel evaluation contracts, verify Replay records and check Quantum GGUF artifacts and training provenance.":
@@ -193,7 +193,7 @@ export const deDocumentationTranslations: Readonly<Record<string, string>> = {
     "Getrennte Lizenznachweise für Ghost, Replay, Sentinel, Website-Code, Quantum-Modellartefakte, Datensätze und Markenmaterialien.",
   "Answers about Ghost, Sentinel, Replay, Quantum models, reproducibility, privacy, project status and reuse rights.":
     "Antworten zu Ghost, Sentinel, Replay, Quantum-Modellen, Reproduzierbarkeit, Datenschutz, Projektstatus und Nutzungsrechten.",
-  "Echelon is our German-first language-model research line, targeting approximately 1B parameters trained from scratch. Its plan centers on curated data and controlled training. Sentinel-Alpha is the separate security-model focus.":
-    "Echelon ist unsere Forschungsmodelllinie mit Schwerpunkt Deutsch. Geplant ist ein von Grund auf trainiertes Modell mit rund 1 Mrd. Parametern, sorgfältig aufbereiteten Daten und kontrolliertem Training. Sentinel-Alpha bildet den separaten Schwerpunkt für Sicherheitsmodelle.",
+  "Echelon is our German-first language-model research line, targeting approximately 1B parameters trained from scratch. Its plan centers on curated data and controlled training. Quantum Sentinel Alpha is our separate line of code-security research.":
+    "Echelon ist unsere Forschungsmodelllinie mit Schwerpunkt Deutsch. Geplant ist ein von Grund auf trainiertes Modell mit rund 1 Mrd. Parametern, sorgfältig aufbereiteten Daten und kontrolliertem Training. Quantum Sentinel Alpha untersucht in einer eigenen Forschungslinie die Sicherheit von Quellcode.",
   "Release timing": "Veröffentlichungstermin",
 };

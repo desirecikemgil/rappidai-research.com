@@ -1,6 +1,6 @@
 export const deSentinelTranslations: Readonly<Record<string, string>> = {
-  "Our current focus is Quantum Sentinel-Alpha, a security-specialized source-code model in development. Local inference and an open-weight release are planned. Quantum 1 Echelon remains our separate German-first language-model project, available in the model index.":
-    "Unser aktueller Schwerpunkt ist Quantum Sentinel-Alpha: ein auf Sicherheit spezialisiertes Modell für Quellcode, das sich in Entwicklung befindet. Geplant sind lokale Inferenz und eine Veröffentlichung mit offenen Gewichten. Quantum 1 Echelon bleibt unser eigenständiges Sprachmodellprojekt mit Schwerpunkt Deutsch und ist weiterhin im Modellindex zu finden.",
+  "Our current focus is Quantum Sentinel Alpha, a security-specialized source-code model in development. Local inference and an open-weight release are planned. Quantum 1 Echelon remains our separate German-first language-model project, available in the model index.":
+    "Unser aktueller Schwerpunkt ist Quantum Sentinel Alpha: ein auf Sicherheit spezialisiertes Modell für Quellcode, das sich in Entwicklung befindet. Geplant sind lokale Inferenz und eine Veröffentlichung mit offenen Gewichten. Quantum 1 Echelon bleibt unser eigenständiges Sprachmodellprojekt mit Schwerpunkt Deutsch und ist weiterhin im Modellindex zu finden.",
   "Independent AI research from Berlin, exploring compact language models and building open tools for AI agents.":
     "Unabhängige KI-Forschung aus Berlin. Wir erforschen kompakte Sprachmodelle und entwickeln offene Werkzeuge für KI-Agenten.",
   Introducing: "Neu",
@@ -10,14 +10,14 @@ export const deSentinelTranslations: Readonly<Record<string, string>> = {
     "Spezialisierte KI für sichere Software.",
   "A specialized AI model in development to find, understand and fix vulnerabilities in source code.":
     "Ein spezialisiertes KI-Modell in Entwicklung. Es soll Schwachstellen im Quellcode finden, verstehen und beheben.",
-  "Explore Quantum Sentinel-Alpha": "Quantum Sentinel-Alpha entdecken",
+  "Explore Quantum Sentinel Alpha": "Quantum Sentinel Alpha entdecken",
   "View roadmap": "Roadmap ansehen",
   "An Alpha development target, not a guaranteed release date. Quantum Sentinel 1.0 follows later.":
     "Ein Entwicklungsziel für die Alpha-Version, kein zugesagter Veröffentlichungstermin. Quantum Sentinel 1.0 folgt später.",
   "Cybersecurity-focused": "Fokus auf Cybersicherheit",
   "Open weights planned": "Offene Gewichte geplant",
-  "Quantum Sentinel-Alpha is the first substantial security fine-tuning milestone of the Quantum Sentinel 1 model line. It is designed as a specialized second security reviewer for developers, open-source maintainers, small engineering teams, security researchers and coding-agent builders.":
-    "Quantum Sentinel-Alpha ist der erste größere Meilenstein beim Sicherheits-Fine-Tuning der Modelllinie Quantum Sentinel 1. Das Modell ist als spezialisierter zweiter Sicherheitsprüfer konzipiert, für Entwickler, Open-Source-Maintainer, kleine Engineering-Teams, Sicherheitsforschende und alle, die Coding-Agents bauen.",
+  "Quantum Sentinel Alpha is the first substantial security fine-tuning milestone of the Quantum Sentinel 1 model line. It is designed as a specialized second security reviewer for developers, open-source maintainers, small engineering teams, security researchers and coding-agent builders.":
+    "Quantum Sentinel Alpha ist der erste größere Meilenstein beim Sicherheits-Fine-Tuning der Modelllinie Quantum Sentinel 1. Das Modell ist als spezialisierter zweiter Sicherheitsprüfer konzipiert, für Entwickler, Open-Source-Maintainer, kleine Engineering-Teams, Sicherheitsforschende und alle, die Coding-Agents bauen.",
   "What the model is trained to do": "Wofür das Modell trainiert wird",
   "Training objectives for Alpha. Performance has not yet been published. When evidence is insufficient, the model should express uncertainty or abstain.":
     "Trainingsziele für die Alpha-Version. Leistungswerte sind noch nicht veröffentlicht. Reichen die Belege nicht aus, soll das Modell seine Unsicherheit benennen oder auf eine Einschätzung verzichten.",
@@ -77,8 +77,8 @@ export const deSentinelTranslations: Readonly<Record<string, string>> = {
     "Deterministische Arbeit gehört in Werkzeuge: Die Indexierung grenzt die Suche ein, statische Analyse liefert zusätzliche Signale, die Verifikation prüft die Aussagen des Modells, und Tests helfen zu klären, ob ein Patch weiterhin funktioniert und die Sicherheit verbessert. Spezialisierung und Verifikation zählen mehr als die Modellgröße allein.",
   "Base model: a provisional candidate":
     "Ausgangsmodell: ein vorläufiger Kandidat",
-  "Quantum Sentinel-Alpha is currently being developed with Qwen3.5-9B as the primary foundation candidate. Final foundation selection follows an internal security bake-off between Qwen3.5-9B and Qwen3.5-4B. The foundation is not frozen.":
-    "Quantum Sentinel-Alpha wird derzeit mit Qwen3.5-9B als Hauptkandidaten für das Ausgangsmodell entwickelt. Die endgültige Auswahl folgt auf einen internen Vergleichstest von Qwen3.5-9B und Qwen3.5-4B auf Sicherheitsaufgaben. Das Ausgangsmodell ist noch nicht eingefroren.",
+  "Quantum Sentinel Alpha is currently being developed with Qwen3.5-9B as the primary foundation candidate. Final foundation selection follows an internal security bake-off between Qwen3.5-9B and Qwen3.5-4B. The foundation is not frozen.":
+    "Quantum Sentinel Alpha wird derzeit mit Qwen3.5-9B als Hauptkandidaten für das Ausgangsmodell entwickelt. Die endgültige Auswahl folgt auf einen internen Vergleichstest von Qwen3.5-9B und Qwen3.5-4B auf Sicherheitsaufgaben. Das Ausgangsmodell ist noch nicht eingefroren.",
   "Security post-training with a focus on evidence":
     "Post-Training für Sicherheit mit Fokus auf Belege",
   "The plan builds on an existing open-weight foundation rather than pretraining from scratch. QLoRA / LoRA supervised fine-tuning is the core, using curated vulnerability examples, fixed/vulnerable code pairs, hard negatives, patch tasks, localization, CWE classification, evidence and false-positive rejection. Preference training or domain adaptation will be added only if evaluations show measurable value.":
@@ -147,10 +147,10 @@ export const deSentinelTranslations: Readonly<Record<string, string>> = {
     "Unsere Modelle im Überblick. Die jeweiligen Modellseiten enthalten Informationen zu Einsatzbereichen, technischen Eigenschaften und Entwicklungsstand.",
   "Browse Sentinel Alpha, Echelon and the released pilots.":
     "Sentinel-Alpha, Echelon und die veröffentlichten Pilotmodelle im Überblick.",
-  "rappidAI Research develops open AI systems including Quantum Sentinel-Alpha, a security-specialized model for source-code vulnerability analysis. Alpha is in development; open weights are planned.":
-    "rappidAI Research entwickelt offene KI-Systeme, darunter Quantum Sentinel-Alpha, ein auf Sicherheit spezialisiertes Modell zur Analyse von Schwachstellen in Quellcode. Alpha ist in Entwicklung; offene Gewichte sind geplant.",
-  "Explore Quantum Sentinel-Alpha, Quantum 1 Echelon and the two released experimental Quantum pilots. Sentinel is a local-first source-code security model in development.":
-    "Quantum Sentinel-Alpha, Quantum 1 Echelon und die beiden veröffentlichten experimentellen Quantum-Pilotmodelle im Überblick. Sentinel ist ein lokal ausgerichtetes Modell für Quellcode-Sicherheit und befindet sich in Entwicklung.",
-  "Quantum Sentinel-Alpha is a security-specialized code model in development. Explore training objectives, the provisional foundation, planned local inference and the October 2026 Alpha target.":
-    "Quantum Sentinel-Alpha ist ein auf Sicherheit spezialisiertes Code-Modell in Entwicklung. Im Überblick: Trainingsziele, das vorläufige Ausgangsmodell, die geplante lokale Inferenz und der Zieltermin Oktober 2026 für Alpha.",
+  "rappidAI Research develops open AI systems including Quantum Sentinel Alpha, a security-specialized model for source-code vulnerability analysis. Alpha is in development; open weights are planned.":
+    "rappidAI Research entwickelt offene KI-Systeme, darunter Quantum Sentinel Alpha, ein auf Sicherheit spezialisiertes Modell zur Analyse von Schwachstellen in Quellcode. Alpha ist in Entwicklung; offene Gewichte sind geplant.",
+  "Explore Quantum Sentinel Alpha, Quantum 1 Echelon and the two released experimental Quantum pilots. Sentinel is a local-first source-code security model in development.":
+    "Quantum Sentinel Alpha, Quantum 1 Echelon und die beiden veröffentlichten experimentellen Quantum-Pilotmodelle im Überblick. Sentinel ist ein lokal ausgerichtetes Modell für Quellcode-Sicherheit und befindet sich in Entwicklung.",
+  "Quantum Sentinel Alpha is a security-specialized code model in development. Explore training objectives, the provisional foundation, planned local inference and the October 2026 Alpha target.":
+    "Quantum Sentinel Alpha ist ein auf Sicherheit spezialisiertes Code-Modell in Entwicklung. Im Überblick: Trainingsziele, das vorläufige Ausgangsmodell, die geplante lokale Inferenz und der Zieltermin Oktober 2026 für Alpha.",
 };

@@ -1,4 +1,7 @@
-import { sentinelResearchLinks, sentinelReview } from "./security-evidence";
+import {
+  sentinelGardenV3Links as sentinelResearchLinks,
+  sentinelGardenV3Review as sentinelReview,
+} from "./security-evidence";
 
 // Sentinel Garden v3 reviewed on 24 November 2026 at Sentinel main cec6f96. Every number
 // below is read from the committed stats.json, audit/summary.json, review/summary.json,
@@ -8,7 +11,7 @@ export const sentinelGarden = {
   reviewed: sentinelReview.date,
   title: "Sentinel Garden: how the training data is built",
   introduction:
-    "Sentinel Garden is the data pipeline for Quantum Sentinel-Alpha. It reads real, GitHub-reviewed security advisories, resolves each one to the upstream commits that fixed it and turns single-function fixes into training records. Every stage is deterministic and re-runnable, and nothing is used for training until its sources and repository are approved. The current dataset, Garden v3, holds 3,427 audited records; 1,464 of them are approved for training.",
+    "Sentinel Garden is the data pipeline for Quantum Sentinel Alpha. The detailed figures below document the historical Garden v3 snapshot. The selected E2 model was trained on the later Sentinel Garden v6 cohort.",
   stagesTitle: "Pipeline architecture",
   stagesCaption:
     "Six stages, each a command of the Sentinel repository. Network access is needed only to discover advisories, fetch upstream commits and look up license or advisory metadata; curation, checks and exports run offline.",

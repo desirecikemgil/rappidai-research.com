@@ -8,6 +8,8 @@ When implementing from a selected generated mock, treat that image as the source
 
 ## Durable visual direction
 
+- December 2026 Quantum Sentinel Alpha: use the exact unversioned public name. Keep the homepage neutral. The model detail page and research note use the frozen full-cohort E2 step 200 evidence from Garden v6, with a visible false-positive trade-off and no download link before a verified authorized artifact. Earlier Sentinel naming and pretraining-state directions below are historical.
+
 - November 2026 homepage subtext: use the selected impersonal statement about system capabilities, behavior and limits of authority. Keep its neutral perspective and EN/DE parity.
 
 - November 2026 homepage banner contrast: use the established deep-navy surface and light typography for the introductory “AI research, openly documented” banner in both locales. Reuse the site's dark-section button, link and focus treatments to contrast with the light homepage sections below.

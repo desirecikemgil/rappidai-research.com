@@ -9,9 +9,9 @@ export {
 
 export const securityResearch = {
   title: "Agent security and verified code review",
-  reviewed: "Reviewed 28 October 2026; Sentinel updated 24 November 2026",
+  reviewed: "Sentinel research reviewed 3 December 2026",
   introduction:
-    "Two complementary research directions: controlling an agent's access with Ghost, and investigating evidence-backed vulnerability review with Quantum Sentinel-Alpha.",
+    "Two complementary research directions: controlling an agent's access with Ghost, and investigating evidence-backed vulnerability review with Quantum Sentinel Alpha.",
   projects: [
     {
       name: "rappidAI Ghost",
@@ -33,17 +33,17 @@ export const securityResearch = {
       ],
     },
     {
-      name: "Quantum Sentinel-Alpha",
-      status: "Foundation selected · Training data approved · Not trained",
+      name: "Quantum Sentinel Alpha",
+      status: "Research Preview",
       question: "Can a reviewer reject plausible but unsupported findings?",
       evidence:
-        "The public repository contains a versioned finding contract, a default-deny source registry, a strict parser/scorer, a model runner and QuickEval v1: 86 synthetic cases, comprising 37 vulnerable, 34 hard-negative and 15 abstention cases, plus 16 Python coding-regression tasks. Since 4 November 2026 it also contains Sentinel Garden, which now turns 19,959 GitHub-reviewed advisories into 3,427 audited records, 1,464 of them approved for training, and a governance-gated QLoRA pipeline for the selected Qwen3.5-9B foundation.",
+        "The selected checkpoint is full-cohort E2 at step 200. It adapts Ornith-1.5-9B to defensive security review using decision-aware QLoRA on Sentinel Garden v6.",
       method:
-        "Qwen3.5-9B is selected at a pinned revision on expected capability; the 4B/9B comparison remains an optional experiment with shared cases, prompt, parser, scorer and generation settings. Training data pairs each vulnerable function with its upstream fix as a hard negative and a patch target, and adds abstention cases where the decisive code is withheld. The engine design separates repository context and static signals from model-generated candidates and subsequent verification; the full engine remains planned.",
+        "The model reports a decision, CWE, location and evidence for findings. The development comparison covers identical excerpts for both the Foundation and E2. BF16 decision-score AUC measures ranking separately from generation.",
       boundary:
-        "The status report records no model evaluation, adapter or training run; the approved training data waits for GPU time, and legal questions about publishing weights remain open. Existing regex-baseline results validate the harness only. The public synthetic cases are not a private holdout. Offline patch scoring and independent-review packages are implemented, but no model patch result or independent human review exists. Detection quality, false-positive rate, model latency and VRAM use are not established.",
+        "Development results show higher recall alongside more false alarms. Independent qualification and redistribution clearance for the weights are pending. The separate Sentinel Engine remains planned.",
       href: "/models/quantum-sentinel-alpha",
-      linkLabel: "Explore Sentinel-Alpha",
+      linkLabel: "Explore Quantum Sentinel Alpha",
       sources: [
         { label: "Repository status", url: sentinelResearchLinks.status },
         { label: "Finding contract", url: sentinelResearchLinks.finding },

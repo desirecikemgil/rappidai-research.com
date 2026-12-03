@@ -28,7 +28,7 @@ describe("security research publication integrity", () => {
     }
   });
 
-  it("pins current Sentinel evidence to the 4 November review and keeps the note on its dated snapshot", () => {
+  it("pins current Sentinel evidence to the release research baseline and keeps the note on its dated snapshot", () => {
     for (const [key, url] of Object.entries(sentinelResearchLinks)) {
       if (key !== "repository")
         expect(url).toContain(sentinelReview.sentinelCommit);

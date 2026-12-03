@@ -78,19 +78,7 @@ are rebuilt and verified by hash. The approvals are owner decisions, not legal
 opinions; weight redistribution and GitHub's open-access condition for research
 use remain open legal questions.
 
-**Training** ([TRAINING.md](https://github.com/rappidAI-Research/quantum-sentinel-alpha/blob/cec6f961272f0e5b3b83ed7d645591b90cf42a0a/docs/TRAINING.md)). A QLoRA pipeline for
-`Qwen/Qwen3.5-9B@c202236` exists (4-bit NF4, LoRA r16/α32 on 200 modules,
-40,108,032 trainable parameters). It trains detection and patch generation on
-1,871 training and 187 validation examples (1,331 / 133 detection, 540 / 54
-patch); no example exceeds 4,096 tokens (median 764, maximum 2,918), about 1.73
-million tokens per epoch. The dry run on the approved data passes.
-_Configured target, not a run:_ no adapter, checkpoint or training run exists;
-the first run waits for approved GPU time.
-
-QuickEval v1 (86 synthetic cases: 37 vulnerable, 34 hard negatives, 15
-abstentions) and the 16 Python coding-regression tasks remain evaluation-only.
-Public benchmark cases have not been imported; the private holdout has not
-started. No model comparison or evaluation is recorded.
+**Current checkpoint.** Quantum Sentinel Alpha uses Sentinel Garden v6 and a full-cohort E2 adapter at step 200 on Ornith-1.5-9B. Garden v3 counts in the preceding sections are historical. The [model page](https://www.rappidai-research.com/models/quantum-sentinel-alpha) and the [pinned Garden v6 record](https://github.com/rappidAI-Research/quantum-sentinel-alpha/blob/4832de8b2ef114852b3258b86c77a4fee2aec451/docs/GARDEN_V6.md) identify the documented training, validation and development cohorts. The historical development metrics informed model selection. Independent release qualification is pending.
 
 ## Dataset provenance for the pilots and Echelon
 

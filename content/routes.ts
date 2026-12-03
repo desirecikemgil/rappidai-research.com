@@ -14,6 +14,7 @@ export const siteRoutes = [
   "/tools/sentinel-engine",
   "/resources",
   "/resources/publications",
+  "/resources/publications/decision-aware-training-for-code-security",
   "/resources/publications/from-100m-to-600m-german-tokens",
   "/resources/publications/false-positive-problem-in-ai-vulnerability-detection",
   "/resources/publications/building-a-vulnerability-fix-dataset-you-can-check",

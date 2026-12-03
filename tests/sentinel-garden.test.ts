@@ -79,7 +79,7 @@ describe("published Sentinel Garden aggregates", () => {
         format.format(validation),
       ]),
     );
-    expect(publications[0].slug).toBe(trainingDataNote.slug);
+    expect(publications).toContain(trainingDataNote);
     const dates = publications.map((note) => note.publicationDate);
     expect([...dates].sort().reverse()).toEqual(dates);
   });

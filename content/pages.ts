@@ -1,3 +1,4 @@
+import { sentinelAlphaNote } from "./sentinel-alpha-note";
 import type {
   InternalCallToAction,
   PageIntroduction,
@@ -24,7 +25,7 @@ export const researchPageContent = {
     eyebrow: "Research",
     title: "Research and published evidence",
     description:
-      "Research on agent security with Ghost, verified code review with Quantum Sentinel-Alpha, and the Quantum pilot and Echelon experiments. Published artifacts, implemented infrastructure and research goals are distinguished throughout.",
+      "Research on agent security with Ghost, defensive code review with Quantum Sentinel Alpha, and Quantum pilot and Echelon experiments.",
   } satisfies PageIntroduction,
 } as const;
 
@@ -78,8 +79,8 @@ export const aboutPageContent = {
   },
   currentDirection: {
     eyebrow: "Current direction",
-    title: "Quantum Sentinel-Alpha",
-    text: "Our current focus is Quantum Sentinel-Alpha, a security-specialized source-code model in development. Local inference and an open-weight release are planned. Quantum 1 Echelon remains our separate German-first language-model project, available in the model index.",
+    title: "Quantum Sentinel Alpha",
+    text: "Quantum Sentinel Alpha studies defensive source-code review. Quantum 1 Echelon continues the separate German-first language-model research line.",
   },
   experimentalNotice: {
     eyebrow: "Experimental outputs",
@@ -187,12 +188,12 @@ export const pageMetadata = {
   "/models": {
     title: "Models — rappidAI Research",
     description:
-      "Explore Quantum Sentinel-Alpha, Quantum 1 Echelon and the two released experimental Quantum pilots. Sentinel is a local-first source-code security model in development.",
+      "Explore Quantum Sentinel Alpha, Quantum 1 Echelon and the two public experimental Quantum pilots.",
   },
   "/models/quantum-sentinel-alpha": {
-    title: "Quantum Sentinel-Alpha — rappidAI Research",
+    title: "Quantum Sentinel Alpha — rappidAI Research",
     description:
-      "Quantum Sentinel-Alpha: a source-code security model in development on Qwen3.5-9B, with the Sentinel Garden dataset, a QLoRA training pipeline and planned local inference. No model has been trained and no release is available.",
+      "Research Preview for defensive source-code analysis. Trained on Sentinel Garden v6 using decision-aware QLoRA on Ornith-1.5-9B. Model weights are pending clearance.",
   },
   "/models/quantum-1-pilot": {
     title: "quantum-1-pilot — rappidAI Research",
@@ -232,7 +233,7 @@ export const pageMetadata = {
   "/tools/sentinel-engine": {
     title: "Sentinel Engine — rappidAI Research",
     description:
-      "Planned repository-security infrastructure powered by Quantum Sentinel-Alpha. Explore context selection, isolated supporting checks and JSON/SARIF reporting.",
+      "Planned repository-security infrastructure powered by Quantum Sentinel Alpha. Explore context selection, isolated supporting checks and JSON/SARIF reporting.",
   },
   "/resources": {
     title: "Resources — rappidAI Research",
@@ -249,7 +250,7 @@ export const pageMetadata = {
       title:
         "The False Positive Problem in AI Vulnerability Detection — rappidAI Research",
       description:
-        "A research note on why AI-based vulnerability detection struggles to separate exploitable weaknesses from harmless code, with hard negatives, evaluation metrics and the Quantum Sentinel-Alpha research direction.",
+        "A research note on why AI-based vulnerability detection struggles to separate exploitable weaknesses from harmless code, with hard negatives, evaluation metrics and the Quantum Sentinel Alpha research direction.",
     },
   "/resources/publications/building-a-vulnerability-fix-dataset-you-can-check":
     {
@@ -258,10 +259,14 @@ export const pageMetadata = {
       description:
         "A research note on Sentinel Garden: turning 19,959 security advisories into 2,322 audited training records, the errors code review found on the way and why no record is approved for training yet.",
     },
+  "/resources/publications/decision-aware-training-for-code-security": {
+    title: sentinelAlphaNote.title,
+    description: sentinelAlphaNote.summary,
+  },
   "/resources/publications/from-audited-records-to-approved-training-data": {
     title: "From Audited Records to Approved Training Data — rappidAI Research",
     description:
-      "A research note on Sentinel Garden v3: fixes spread over several commits, the rights review of 878 repositories, 1,464 approved training records for Quantum Sentinel-Alpha and what is still open before training.",
+      "A research note on Sentinel Garden v3: fixes spread over several commits, the rights review of 878 repositories, 1,464 approved training records for Quantum Sentinel Alpha and what is still open before training.",
   },
   "/resources/publications/from-100m-to-600m-german-tokens": {
     title: "From 100M to 600M German Tokens — rappidAI Research",

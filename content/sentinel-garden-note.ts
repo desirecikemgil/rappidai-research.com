@@ -9,7 +9,7 @@ export const sentinelGardenNote = {
   slug: "building-a-vulnerability-fix-dataset-you-can-check",
   title: "Building a Vulnerability-Fix Dataset You Can Check",
   summary:
-    "What it took to turn 19,959 security advisories into 2,322 training records for Quantum Sentinel-Alpha, which errors code review found on the way and why none of the records is approved for training yet.",
+    "What it took to turn 19,959 security advisories into 2,322 training records for Quantum Sentinel Alpha, which errors code review found on the way and why none of the records is approved for training yet.",
   kindLabel: "Research note",
   category: "AI security / training data",
   status: "published",
@@ -245,7 +245,7 @@ export const sentinelGardenNote = {
       title: "What is still open",
       paragraphs: [
         "None of the 2,322 records is approved for training. Code from 766 upstream repositories appears in train or validation records, and each repository's license, together with the terms of the advisory sources, has to be reviewed by a person before its records can be used. The review queue lists, for every repository, the license file at each used revision with its hash, the license the package registry reports and the open questions. Until then the training export is empty and the training pipeline refuses to start.",
-        "The labels inherit the limits of their source. A hard negative is safe with respect to the advisory's weakness, not proven safe in general. Localization comes from the diff and marks where code changed, which for a missing check is the insertion point. The manual estimate rests on 44 AI-reviewed items. And no model has been trained, so nothing here says how well Quantum Sentinel-Alpha will detect vulnerabilities.",
+        "The labels inherit the limits of their source. A hard negative is safe with respect to the advisory's weakness, not proven safe in general. Localization comes from the diff and marks where code changed, which for a missing check is the insertion point. The manual estimate rests on 44 AI-reviewed items. And no model has been trained, so nothing here says how well Quantum Sentinel Alpha will detect vulnerabilities.",
       ],
     },
     {

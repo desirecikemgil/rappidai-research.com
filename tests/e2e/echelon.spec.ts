@@ -61,7 +61,7 @@ for (const locale of ["en", "de"] as const) {
     await expect(page).toHaveURL(models);
     await expect(page.locator(".model-catalog article")).toHaveCount(4);
     await expect(page.locator(".model-catalog article").first()).toContainText(
-      "quantum-sentinel-alpha",
+      "Quantum Sentinel Alpha",
     );
     await expect(page.locator(".model-catalog")).toContainText(
       "quantum-1-pilot",
@@ -240,11 +240,9 @@ test("homepage and model navigation are available without JavaScript", async ({
     .click();
   await expect(page).toHaveURL("/models");
   await page
-    .getByRole("link", { name: "quantum-sentinel-alpha", exact: true })
+    .getByRole("link", { name: "Quantum Sentinel Alpha", exact: true })
     .first()
     .click();
-  await expect(page.locator("#foundation")).toContainText(
-    "not on a measured security advantage",
-  );
+  await expect(page.locator("#foundation")).toContainText("Ornith-1.5-9B");
   await context.close();
 });

@@ -289,10 +289,10 @@ export const modelSlugs = models.map((model) => model.slug) as ModelSlug[];
 /**
  * Lists of models (lineup, model index, menus, footer) name every model in
  * the same lowercase, hyphenated form as the pilots. Headings and prose keep
- * the public names such as "Quantum Sentinel-Alpha".
+ * the public names such as "Quantum Sentinel Alpha".
  */
 const modelListNames: Record<ModelSlug, string> = {
-  "quantum-sentinel-alpha": "quantum-sentinel-alpha",
+  "quantum-sentinel-alpha": sentinelModel.name,
   "quantum-1-echelon": "quantum-1-echelon",
   "quantum-1-6-pilot": "quantum-1.6-pilot",
   "quantum-1-pilot": "quantum-1-pilot",

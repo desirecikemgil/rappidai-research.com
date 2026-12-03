@@ -15,6 +15,7 @@ export type SiteRoute =
   | "/resources/publications/from-100m-to-600m-german-tokens"
   | "/resources/publications/false-positive-problem-in-ai-vulnerability-detection"
   | "/resources/publications/building-a-vulnerability-fix-dataset-you-can-check"
+  | "/resources/publications/decision-aware-training-for-code-security"
   | "/resources/publications/from-audited-records-to-approved-training-data"
   | "/resources/reproducibility"
   | "/resources/data-and-training"
@@ -234,6 +235,7 @@ export interface ResourceCard {
 }
 
 export type PublicationSlug =
+  | "decision-aware-training-for-code-security"
   | "from-100m-to-600m-german-tokens"
   | "false-positive-problem-in-ai-vulnerability-detection"
   | "building-a-vulnerability-fix-dataset-you-can-check"
@@ -254,6 +256,13 @@ export interface PublicationCodePanel {
 }
 
 export type PublicationFigure =
+  | {
+      readonly kind:
+        "sentinel-generation" | "sentinel-scores" | "sentinel-progression";
+      readonly label: string;
+      readonly title: "";
+      readonly caption: "";
+    }
   | {
       readonly kind: "outcomes";
       readonly label: string;

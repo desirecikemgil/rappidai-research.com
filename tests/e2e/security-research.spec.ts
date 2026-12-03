@@ -15,7 +15,7 @@ for (const locale of ["en", "de"] as const) {
       await expect(section).toBeVisible();
       await expect(
         section
-          .locator('a[href*="cec6f961272f0e5b3b83ed7d645591b90cf42a0a"]')
+          .locator('a[href*="4832de8b2ef114852b3258b86c77a4fee2aec451"]')
           .first(),
       ).toBeVisible();
       for (const width of [320, 375, 414, 768, 1280]) {
