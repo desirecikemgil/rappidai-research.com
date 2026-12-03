@@ -1,3 +1,5 @@
+import { alphaNoteTranslations } from "../sentinel-alpha-note";
+import { deSentinelRefresh, deSentinelRelease } from "./de-sentinel-release";
 import { deCurrentReviewTranslations } from "./de-current-review";
 import { deDocumentationTranslations } from "./de-documentation";
 import { deSecurityResearchTranslations } from "./de-security-research";
@@ -614,6 +616,10 @@ export const deTranslations: Readonly<Record<string, string>> = {
     "Unabhängige KI-Forschung aus Berlin. Entdecken Sie kompakte Sprachmodelle, offene Werkzeuge für KI-Agenten und Forschungsnotizen mit dokumentierten Methoden, Ergebnissen und Grenzen.",
   ...deEchelonTranslations,
   ...deSentinelTranslations,
+  ...deSentinelRelease,
+  ...deSentinelRefresh,
+  ...alphaNoteTranslations,
+  "Decision-aware training": "Entscheidungsgewichtetes Training",
   ...dePublicationTranslations,
   ...deDocumentationTranslations,
   ...deSentinelGardenTranslations,

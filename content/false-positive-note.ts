@@ -20,7 +20,7 @@ export const falsePositiveNote = {
   doi: null,
   href: "/resources/publications/false-positive-problem-in-ai-vulnerability-detection",
   notice:
-    "This research note is a technical analysis of published research and of rappidAI's development plan. It reports no new experiment, dataset or benchmark, and no detection performance of Quantum Sentinel-Alpha has been measured or published.",
+    "This research note is a technical analysis of published research and of rappidAI's development plan. It reports no new experiment, dataset or benchmark, and no detection performance of Quantum Sentinel Alpha has been measured or published.",
   sources: [],
   sections: [
     {
@@ -324,9 +324,9 @@ def read_upload(name: str) -> bytes:
     },
     {
       id: "sentinel-research-direction",
-      title: "Research direction: Quantum Sentinel-Alpha",
+      title: "Research direction: Quantum Sentinel Alpha",
       paragraphs: [
-        "Quantum Sentinel-Alpha is rappidAI Research's security-specialised code model in development, designed as a second security reviewer for repositories, pull requests and diffs. The questions in this note are central to it: its published development plan lists false-positive rejection, recognising similar-looking safe code as benign and abstaining instead of inventing a vulnerability, among its training objectives [16].",
+        "Quantum Sentinel Alpha is rappidAI Research's security-specialised code model in development, designed as a second security reviewer for repositories, pull requests and diffs. The questions in this note are central to it: its published development plan lists false-positive rejection, recognising similar-looking safe code as benign and abstaining instead of inventing a vulnerability, among its training objectives [16].",
         "At the reviewed repository revision, Sentinel-Alpha is in Phase 0. Qwen3.5-4B and Qwen3.5-9B are candidates for a prepared comparison that has not been run. A finding schema, evaluation runner and 86 synthetic QuickEval cases exist. No candidate model has been evaluated or trained, and no Sentinel weights are released. Regex-baseline results test the evaluation infrastructure; they do not measure a model's false positive rate [18]. Table 3 separates implementation from research goals.",
       ],
       subsections: [
@@ -430,7 +430,7 @@ def read_upload(name: str) -> bytes:
       id: "conclusion",
       title: "Conclusion",
       paragraphs: [
-        "Reliable security analysis requires more than identifying suspicious code patterns. A useful finding states what is vulnerable, why the conditions for exploitation hold and how certain the analysis is, and measuring that requires test data in which safe code looks dangerous. These are the questions rappidAI Research intends to study with Quantum Sentinel-Alpha. Results will be reported with the same separation between goals, methods and measured evidence as this note.",
+        "Reliable security analysis requires more than identifying suspicious code patterns. A useful finding states what is vulnerable, why the conditions for exploitation hold and how certain the analysis is, and measuring that requires test data in which safe code looks dangerous. These are the questions rappidAI Research intends to study with Quantum Sentinel Alpha. Results will be reported with the same separation between goals, methods and measured evidence as this note.",
       ],
     },
   ],
@@ -541,7 +541,7 @@ def read_upload(name: str) -> bytes:
     },
     {
       authors: "rappidAI Research",
-      title: "Quantum Sentinel-Alpha: model page and development plan",
+      title: "Quantum Sentinel Alpha: model page and development plan",
       venue: "rappidAI Research website, reviewed 24 October 2026",
       url: "/models/quantum-sentinel-alpha",
     },
@@ -554,7 +554,7 @@ def read_upload(name: str) -> bytes:
     {
       authors: "rappidAI Research",
       title:
-        "Quantum Sentinel-Alpha: repository status and evaluation contract",
+        "Quantum Sentinel Alpha: repository status and evaluation contract",
       venue: "Pinned source revision d7354b6, reviewed 28 October 2026",
       url: sentinelHistoricalLinks.status,
     },

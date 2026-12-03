@@ -12,7 +12,7 @@ This repository contains the source for the [public rappidAI research website](h
 - **Early-stage research project** under active development.
 - The website is a statically rendered Next.js application with no database, API routes, analytics or model execution.
 - `quantum-1-pilot` and `quantum-1.6-pilot` are public experimental base-completion releases, not chat assistants or production systems.
-- `quantum-sentinel-alpha` is the current security-model focus, with a selected Qwen3.5-9B foundation, audited data preparation and a governance-gated QLoRA pipeline; no model is trained, evaluated or released.
+- **Quantum Sentinel Alpha** is a research preview for defensive source-code analysis. The selected E2 checkpoint adapts Ornith-1.5-9B on Sentinel Garden v6. Weights await qualification and redistribution clearance.
 - Ghost v0.3.0 is a released experimental security runtime; Replay provides execution recording and restore tooling.
 - `quantum-1-echelon` is the separate German-first model line. Architecture, tokenizer and data-pipeline preflight artifacts are public, but no trained model has been released.
 - Model-weight reuse rights and several training-data/run details remain unresolved; see [Licensing](docs/licensing.md) and [Data and training](docs/data-and-training.md).
@@ -31,12 +31,12 @@ The project does not claim frontier-model capability, benchmark competitiveness,
 
 ## Models
 
-| Model line               | Public status                        | Verified public facts                                                                                                         | Local documentation                                 |
-| ------------------------ | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| `quantum-sentinel-alpha` | Security model in development        | Selected Qwen3.5-9B foundation; Garden v3: 3,427 accepted records, 1,464 training-approved; no trained or evaluated model     | [Model card](model_cards/quantum-sentinel-alpha.md) |
-| `quantum-1-pilot`        | Experimental F16 GGUF release        | 49,295,872 parameters; 512-token context; 98,990,560-byte artifact                                                            | [Model card](model_cards/quantum-1-pilot.md)        |
-| `quantum-1.6-pilot`      | Experimental F16 GGUF release        | Same 49.3M architecture; public card reports 500M additional tokens, validation loss 3.348852 and perplexity 28.4700          | [Model card](model_cards/quantum-1.6-pilot.md)      |
-| `quantum-1-echelon`      | Coming Soon; 1B model in development | Targets: ~1.0–1.02B parameters, 4,096-token Base context, BF16 and 40B pretraining tokens; 32K/48K tokenizer under evaluation | [Model card](model_cards/quantum-1-echelon.md)      |
+| Model line             | Public status                        | Verified public facts                                                                                                         | Local documentation                                 |
+| ---------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Quantum Sentinel Alpha | Research preview                     | Full-cohort E2 checkpoint, development evaluation, weights pending clearance                                                  | [Model Card](model_cards/quantum-sentinel-alpha.md) |
+| `quantum-1-pilot`      | Experimental F16 GGUF release        | 49,295,872 parameters; 512-token context; 98,990,560-byte artifact                                                            | [Model card](model_cards/quantum-1-pilot.md)        |
+| `quantum-1.6-pilot`    | Experimental F16 GGUF release        | Same 49.3M architecture; public card reports 500M additional tokens, validation loss 3.348852 and perplexity 28.4700          | [Model card](model_cards/quantum-1.6-pilot.md)      |
+| `quantum-1-echelon`    | Coming Soon; 1B model in development | Targets: ~1.0–1.02B parameters, 4,096-token Base context, BF16 and 40B pretraining tokens; 32K/48K tokenizer under evaluation | [Model card](model_cards/quantum-1-echelon.md)      |
 
 Historical display names such as `Quantum 1 Base` refer to the `quantum-1-pilot` baseline release. `quantum-1-echelon-base` and `quantum-1-echelon-chat` are stages or variants within the `quantum-1-echelon` line, not separate model families.
 
@@ -145,8 +145,7 @@ Current Quantum documents an external checkout with an explicit revision in
 ## Echelon milestone
 
 Quantum 1 Echelon remains the separate German-first language-model project.
-Quantum Sentinel-Alpha is the homepage focus; its earlier October target has
-passed, and no revised release date or trained model is announced. The [1B execution contract](https://github.com/rappidAI-Research/quantum-models/blob/c78300cdc76e68917c7122cf0c76df88badff174/docs/echelon/1b/README.md)
+The [1B execution contract](https://github.com/rappidAI-Research/quantum-models/blob/c78300cdc76e68917c7122cf0c76df88badff174/docs/echelon/1b/README.md)
 sets a German-first, from-scratch ~1.0–1.02B parameter target, 4,096-token Base
 context, BF16 and 40B Base pretraining tokens. English coverage is planned;
 32K/48K tokenizer selection remains open. Base → SFT → Preference Optimization

@@ -4,8 +4,8 @@ export const deSecurityResearchTranslations: Readonly<Record<string, string>> =
     "Agent security and verified code review":
       "Sicherheit von KI-Agenten und überprüfbare Codeanalyse",
     "Reviewed 28 October 2026": "Geprüft am 28. Oktober 2026",
-    "Two complementary research directions: controlling an agent's access with Ghost, and investigating evidence-backed vulnerability review with Quantum Sentinel-Alpha.":
-      "Zwei ergänzende Forschungsrichtungen: Ghost kontrolliert den Zugriff von KI-Agenten. Quantum Sentinel-Alpha untersucht, wie sich Schwachstellenanalysen mit überprüfbaren Belegen verbinden lassen.",
+    "Two complementary research directions: controlling an agent's access with Ghost, and investigating evidence-backed vulnerability review with Quantum Sentinel Alpha.":
+      "Zwei ergänzende Forschungsrichtungen: Ghost kontrolliert den Zugriff von KI-Agenten. Quantum Sentinel Alpha untersucht, wie sich Schwachstellenanalysen mit überprüfbaren Belegen verbinden lassen.",
     "v0.3.0 · Released · Experimental":
       "v0.3.0 · Veröffentlicht · Experimentell",
     "What can a runtime enforce without trusting the model?":
@@ -61,8 +61,8 @@ export const deSecurityResearchTranslations: Readonly<Record<string, string>> =
     "QuickEval cases": "QuickEval-Fälle",
     "Evaluation runner": "Evaluationsrunner",
     "Security model": "Sicherheitsmodell",
-    "Research on agent security with Ghost, verified code review with Quantum Sentinel-Alpha, and the Quantum pilot and Echelon experiments. Published artifacts, implemented infrastructure and research goals are distinguished throughout.":
-      "Forschung zur Sicherheit von KI-Agenten mit Ghost, zur überprüfbaren Codeanalyse mit Quantum Sentinel-Alpha sowie zu den Quantum-Pilotmodellen und Echelon. Veröffentlichte Artefakte, implementierte Infrastruktur und Forschungsziele werden klar unterschieden.",
+    "Research on agent security with Ghost, verified code review with Quantum Sentinel Alpha, and the Quantum pilot and Echelon experiments. Published artifacts, implemented infrastructure and research goals are distinguished throughout.":
+      "Forschung zur Sicherheit von KI-Agenten mit Ghost, zur überprüfbaren Codeanalyse mit Quantum Sentinel Alpha sowie zu den Quantum-Pilotmodellen und Echelon. Veröffentlichte Artefakte, implementierte Infrastruktur und Forschungsziele werden klar unterschieden.",
     "Research notes, Ghost documentation and examples, Sentinel evaluation workflows, and the existing records on reproducibility, training data, licensing and responsible use.":
       "Forschungsnotizen, Ghost-Dokumentation und Beispiele, Sentinel-Evaluationsabläufe sowie die bestehenden Unterlagen zu Reproduzierbarkeit, Trainingsdaten, Lizenzen und verantwortungsvoller Nutzung.",
     "At the reviewed repository revision, Sentinel-Alpha is in Phase 0. Qwen3.5-4B and Qwen3.5-9B are candidates for a prepared comparison that has not been run. A finding schema, evaluation runner and 86 synthetic QuickEval cases exist. No candidate model has been evaluated or trained, and no Sentinel weights are released. Regex-baseline results test the evaluation infrastructure; they do not measure a model's false positive rate [18]. Table 3 separates implementation from research goals.":
@@ -90,8 +90,8 @@ export const deSecurityResearchTranslations: Readonly<Record<string, string>> =
       "Verwundbare und korrigierte Varianten werden für die Paarbewertung gemeinsam betrachtet. Bei Trainingsdaten sollten verwandte Versionen und Duplikatfamilien vor der Aufteilung gruppiert werden; separate Projekte oder spätere Korrekturen bleiben der Evaluation vorbehalten. Strittige Labels werden manuell geprüft und Annahmen zu Angreifereingaben und Laufzeitkontext dokumentiert. Eine richtige Entscheidung ist getrennt von richtiger Lokalisierung und CWE-Zuordnung zu bewerten [3][9].",
     "QuickEval is a small, public, project-authored synthetic suite, so it can diagnose pipeline failures and large differences but cannot establish deployment accuracy or an independent holdout result. The repository records no private holdout yet and leaves patch metrics unimplemented [18]. Before any release-quality claim, add rights-reviewed held-out cases, report uncertainty with an appropriate sampling unit, and evaluate patch security and functional regression separately. These are proposed requirements, not completed experiments.":
       "QuickEval ist eine kleine, öffentliche und vom Projekt selbst erstellte synthetische Testsuite. Sie kann Fehler im Ablauf und große Unterschiede sichtbar machen, belegt aber weder Genauigkeit im Einsatz noch ein unabhängiges Hold-out-Ergebnis. Laut Repository gibt es noch keinen privaten Hold-out; Patch-Metriken sind nicht implementiert [18]. Vor Aussagen zur Veröffentlichungsreife wären zurückgehaltene Fälle mit geprüften Nutzungsrechten nötig, außerdem Unsicherheitsangaben auf einer geeigneten Stichprobeneinheit sowie getrennte Prüfungen von Patch-Sicherheit und funktionalen Rückschritten. Das sind vorgeschlagene Anforderungen, keine abgeschlossenen Experimente.",
-    "Quantum Sentinel-Alpha: repository status and evaluation contract":
-      "Quantum Sentinel-Alpha: Repository-Status und Evaluationsvertrag",
+    "Quantum Sentinel Alpha: repository status and evaluation contract":
+      "Quantum Sentinel Alpha: Repository-Status und Evaluationsvertrag",
     "Pinned source revision d7354b6, reviewed 28 October 2026":
       "Festgeschriebene Quellrevision d7354b6, geprüft am 28. Oktober 2026",
   };

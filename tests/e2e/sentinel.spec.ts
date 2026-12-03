@@ -42,17 +42,17 @@ for (const locale of ["en", "de"] as const) {
       .click();
     await expect(page).toHaveURL(models);
     await expect(
-      page.getByRole("row").filter({ hasText: "quantum-sentinel-alpha" }),
-    ).toContainText("Qwen3.5-9B");
+      page.getByRole("row").filter({ hasText: "Quantum Sentinel Alpha" }),
+    ).toContainText(
+      locale === "en" ? "Research Preview" : "Forschungsvorschau",
+    );
     await page
-      .getByRole("link", { name: "quantum-sentinel-alpha", exact: true })
+      .getByRole("link", { name: "Quantum Sentinel Alpha", exact: true })
       .first()
       .click();
     await expect(page).toHaveURL(model);
-    await expect(page.locator("#foundation")).toContainText("Qwen3.5-4B");
-    await expect(page.locator("#roadmap")).toContainText(
-      "Quantum Sentinel 1.0",
-    );
+    await expect(page.locator("#foundation")).toContainText("Ornith-1.5-9B");
+    await expect(page.locator("#roadmap")).toContainText("Sentinel Garden v7");
     await expect(
       page.getByRole("link", { name: /download|herunterladen/i }),
     ).toHaveCount(0);
@@ -69,7 +69,7 @@ for (const locale of ["en", "de"] as const) {
       .click();
     await expect(page.locator(".model-catalog article")).toHaveCount(4);
     await expect(page.locator(".model-catalog article").first()).toContainText(
-      "quantum-sentinel-alpha",
+      "Quantum Sentinel Alpha",
     );
     await expect(page.locator(".model-catalog article").nth(1)).toContainText(
       "quantum-1-echelon",
@@ -97,6 +97,10 @@ for (const width of [320, 375, 414, 768, 1280]) {
     ]) {
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator("html")).toHaveAttribute(
+        "lang",
+        route.startsWith("/de") ? "de" : "en",
+      );
       expect(
         await page.evaluate(
           () =>
@@ -119,7 +123,7 @@ for (const width of [320, 375, 414, 768, 1280]) {
             actionX: actions.getBoundingClientRect().left,
           };
         });
-      expect(alignment.textAlign).toBe("left");
+      expect(["left", "start"]).toContain(alignment.textAlign);
       if (route.includes("quantum-sentinel-alpha")) {
         expect(Math.abs(alignment.titleX - alignment.factsX!)).toBeLessThan(1);
         expect(Math.abs(alignment.titleX - alignment.actionX)).toBeLessThan(1);
@@ -145,5 +149,45 @@ for (const width of [320, 375, 414, 768, 1280]) {
           fullPage: true,
         });
     }
+  });
+}
+
+for (const locale of ["en", "de"] as const) {
+  test(`${locale}: publication and model page agree on the evidence suite`, async ({
+    page,
+    request,
+  }) => {
+    const prefix = locale === "de" ? "/de" : "";
+    const evidence = await request.get(
+      "/research/quantum-sentinel-alpha/evidence.v1.json",
+    );
+    expect(evidence.ok()).toBe(true);
+    const data = await evidence.json();
+    expect(data.reference.checkpointStep).toBe(200);
+    const recall = new Intl.NumberFormat(locale, {
+      style: "percent",
+      maximumFractionDigits: 1,
+    }).format(data.generation.metrics.recall.e2);
+    const falsePositive = new Intl.NumberFormat(locale, {
+      style: "percent",
+      maximumFractionDigits: 1,
+    }).format(data.generation.metrics.falsePositiveRate.e2);
+    await page.goto(`${prefix}/models/quantum-sentinel-alpha`);
+    await expect(page.locator("#performance")).toContainText(recall);
+    await expect(page.locator("#performance")).toContainText(falsePositive);
+    await page
+      .getByRole("link", {
+        name:
+          locale === "en" ? "Read the research note" : "Forschungsnotiz lesen",
+      })
+      .click();
+    await expect(page.locator("#generation")).toContainText(recall);
+    await expect(page.locator("#generation")).toContainText(falsePositive);
+    await expect(page.locator("#progression figure")).toHaveCount(1);
+    expect(
+      (await new AxeBuilder({ page }).analyze()).violations.filter(
+        ({ impact }) => ["serious", "critical"].includes(impact ?? ""),
+      ),
+    ).toEqual([]);
   });
 }

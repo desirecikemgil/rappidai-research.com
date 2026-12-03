@@ -11,6 +11,7 @@ import type {
 } from "./types";
 import { falsePositiveNote } from "./false-positive-note";
 import { sentinelGardenNote } from "./sentinel-garden-note";
+import { sentinelAlphaNote } from "./sentinel-alpha-note";
 import { trainingDataNote } from "./training-data-note";
 import {
   publicModelUrls,
@@ -96,6 +97,7 @@ export const resourceCards = [
 
 // Newest first: the publications index and the homepage list in this order.
 export const publications = [
+  sentinelAlphaNote,
   trainingDataNote,
   sentinelGardenNote,
   falsePositiveNote,
@@ -241,9 +243,9 @@ export const reproducibilityContent = {
       area: "Sentinel evaluation and data pipeline",
       status: "Partial evidence",
       available:
-        "Public synthetic cases, a strict parser/scorer, a revision-pinned comparison protocol and a reproducible, audited Garden dataset with hash verification and 1,464 owner-approved training records.",
+        "Garden v6 development results, documented BF16 score diagnostics, and a versioned record of the selected training configuration.",
       missing:
-        "No model evaluation, trained adapter, private holdout, independent human data review or measured model-patch result.",
+        "Independent model qualification, final-artifact reload and rights clearance for distribution remain pending.",
     },
     {
       area: "Replay execution records",
@@ -603,7 +605,7 @@ export const statusContent = {
   },
   models: [
     {
-      name: "quantum-sentinel-alpha",
+      name: "Quantum Sentinel Alpha",
       status: "Partial evidence",
       state: securityResearch.projects[1].evidence,
       boundary: securityResearch.projects[1].boundary,
@@ -681,8 +683,8 @@ export const statusContent = {
     text: string;
   }[],
   roadmap: [
-    "Run the first Sentinel QLoRA training on approved GPU time with the 1,871 approved training examples, and complete the independent human review of the 64 prepared evidence packages before reporting results.",
-    "Run the Sentinel foundation baseline on approved GPU time and establish a separate private holdout before claiming detection quality.",
+    "Verify the original E2 checkpoint and calibration, qualify the BF16 export and complete independent expert review.",
+    "Keep the development comparison separate from independent preview and Garden v7 confirmation data.",
 
     "Maintain the published all-rights-reserved pilot-artifact decision; attach an explicit reuse license only if the policy changes.",
     "Attach raw, versioned pilot evaluation artifacts before making broader capability claims.",
@@ -709,12 +711,12 @@ export const faqEntries = [
   {
     question: "What can be used today?",
     answer:
-      "Ghost v0.3.0 is a released experimental runtime. Replay publishes execution-recording and restore tooling. The two Quantum pilots have public GGUF files with restricted reuse rights. Sentinel and Echelon have no trained public release; their repositories document infrastructure and planned work.",
+      "Ghost v0.3.0 is a released experimental runtime. Replay publishes execution-recording and restore tooling. The two Quantum pilots have public GGUF files with restricted reuse rights. Quantum Sentinel Alpha has development results and is awaiting weight release clearance. Echelon remains a separate research effort.",
   },
   {
-    question: "Has Sentinel-Alpha been trained or benchmarked?",
+    question: "Has Quantum Sentinel Alpha been trained and evaluated?",
     answer:
-      "No. Qwen3.5-9B is selected as the foundation, 1,464 Sentinel Garden records from 533 repositories are approved for training and the QLoRA pipeline passes its preflight on them, but no model has been trained or evaluated and no adapter exists. The first training run waits for approved GPU time.",
+      "Yes. The research checkpoint was trained on Sentinel Garden v6 and evaluated against Ornith-1.5-9B on development data. Model weights and independent qualification are pending.",
   },
   {
     question: "Does a successful GhostBench run prove an agent is safe?",

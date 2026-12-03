@@ -3,10 +3,10 @@
 // or public CLI was found. Garden and the model-training pipeline are separate.
 export const sentinelEngineEvidence = {
   reviewed: "2026-11-24",
-  revision: "cec6f961272f0e5b3b83ed7d645591b90cf42a0a",
+  revision: "4832de8b2ef114852b3258b86c77a4fee2aec451",
   status: "planned",
   source:
-    "https://github.com/rappidAI-Research/quantum-sentinel-alpha/blob/cec6f961272f0e5b3b83ed7d645591b90cf42a0a/docs/STATUS.md",
+    "https://github.com/rappidAI-Research/quantum-sentinel-alpha/blob/4832de8b2ef114852b3258b86c77a4fee2aec451/docs/STATUS.md",
 } as const;
 
 export const sentinelEngineCopy = {
@@ -18,7 +18,7 @@ export const sentinelEngineCopy = {
     category: "AI-Powered Code Security",
     summary:
       "Repository-level security analysis infrastructure powered by Quantum Sentinel. Designed to inspect code, organize findings, run isolated checks and generate structured security reports.",
-    modelLink: "Explore Quantum Sentinel-Alpha",
+    modelLink: "Explore Quantum Sentinel Alpha",
     workflowLink: "See the proposed workflow",
     overview: "Overview",
     workflow: "How it works",
@@ -29,7 +29,7 @@ export const sentinelEngineCopy = {
     onPage: "On this page",
     purposeTitle: "The infrastructure around the model",
     purpose:
-      "Quantum Sentinel-Alpha is the security model. Sentinel Engine is the planned application and orchestration layer that would make its analysis useful across a software repository. It would prepare source context, coordinate inference and organize results for developer review.",
+      "Quantum Sentinel Alpha is the security model. Sentinel Engine is the planned application and orchestration layer that would make its analysis useful across a software repository. It would prepare source context, coordinate inference and organize results for developer review.",
     distinction:
       "Sentinel Engine is software infrastructure, not a language model or a training pipeline. Sentinel Garden prepares model-training data; the Engine is intended to analyze a developer’s repository.",
     independence:
@@ -37,7 +37,7 @@ export const sentinelEngineCopy = {
     stageLabel: "Development status",
     statusText:
       "The Engine is a later product milestone, after model quality and local model availability. No public Engine release, installable CLI or completed repository-scanning workflow is available in the reviewed source.",
-    statusDate: "Source reviewed 24 November 2026",
+    statusDate: "Source reviewed 3 December 2026",
     planning: "Proposed workflow",
     flowTitle: "From source context to reviewable findings",
     flowNote:
@@ -102,7 +102,7 @@ export const sentinelEngineCopy = {
       },
       {
         title: "Model-orchestrated security reasoning",
-        text: "Coordinate analysis with Quantum Sentinel-Alpha and handle the model’s responses within the review workflow.",
+        text: "Coordinate analysis with Quantum Sentinel Alpha and handle the model’s responses within the review workflow.",
       },
       {
         title: "Structured vulnerability findings",
@@ -133,7 +133,7 @@ export const sentinelEngineCopy = {
       },
       {
         title: "Inference layer",
-        text: "Connect the workflow to Quantum Sentinel-Alpha.",
+        text: "Connect the workflow to Quantum Sentinel Alpha.",
         output: "Candidate findings",
       },
       {
@@ -179,18 +179,18 @@ export const sentinelEngineCopy = {
         value: "Unverified candidate; no supporting check has run.",
       },
     ],
-    modelTitle: "Powered by Quantum Sentinel-Alpha",
+    modelTitle: "Powered by Quantum Sentinel Alpha",
     modelText:
-      "Quantum Sentinel provides the model-level security reasoning. The Engine is designed to supply the surrounding workflow. The selected model foundation is Qwen3.5-9B. Training data for the specialized QLoRA adapter is approved and the training pipeline is ready, but no adapter has been trained yet; the Engine does not train its own foundation model.",
+      "Quantum Sentinel Alpha is the trained code-excerpt reviewer. It adapts Ornith-1.5-9B on Sentinel Garden v6. The Engine is planned to supply the surrounding repository workflow.",
     modelPriorities:
-      "Current model priorities are vulnerability detection, localization and calibrated uncertainty, including abstaining when evidence is insufficient. The first training run also covers minimal patches learned from verified upstream fixes. Model-quality improvements have not yet been demonstrated through completed comparative benchmarks.",
+      "Historical development results show higher recall and more false positives than the Foundation. Review generated findings and patches before acting.",
     roadmapTitle: "Model validation comes before the Engine",
     roadmapText:
-      "Development sequence from Masterplan v1.4, dated 6 November 2026. No release dates are announced.",
+      "The Engine remains a separate planned milestone after model qualification.",
     milestones: [
       {
         title: "Validate model quality",
-        text: "Train Quantum Sentinel-Alpha on the approved, audited data and compare it with the unchanged foundation under the same evaluation conditions.",
+        text: "Complete independent preview evaluation and the BF16 fresh-load checks.",
       },
       {
         title: "Make the model locally available",
@@ -218,7 +218,7 @@ export const sentinelEngineCopy = {
     category: "KI-gestützte Codesicherheit",
     summary:
       "Geplante Infrastruktur für die Sicherheitsanalyse von Repositories mit Quantum Sentinel: Code untersuchen, Befunde ordnen, isolierte Checks ausführen und strukturierte Sicherheitsberichte erstellen.",
-    modelLink: "Zu Quantum Sentinel-Alpha",
+    modelLink: "Zu Quantum Sentinel Alpha",
     workflowLink: "Geplanten Ablauf ansehen",
     overview: "Überblick",
     workflow: "Ablauf",
@@ -229,7 +229,7 @@ export const sentinelEngineCopy = {
     onPage: "Auf dieser Seite",
     purposeTitle: "Die Infrastruktur rund um das Modell",
     purpose:
-      "Quantum Sentinel-Alpha ist das Sicherheitsmodell. Sentinel Engine ist die geplante Anwendungsschicht, die dessen Analyse für ein Software-Repository nutzbar machen soll. Sie soll Codekontext vorbereiten, die Inferenz koordinieren und Ergebnisse für die Prüfung durch Entwickler aufbereiten.",
+      "Quantum Sentinel Alpha ist das Sicherheitsmodell. Sentinel Engine ist die geplante Anwendungsschicht, die dessen Analyse für ein Software-Repository nutzbar machen soll. Sie soll Codekontext vorbereiten, die Inferenz koordinieren und Ergebnisse für die Prüfung durch Entwickler aufbereiten.",
     distinction:
       "Sentinel Engine ist Software-Infrastruktur, kein Sprachmodell und keine Trainingspipeline. Sentinel Garden bereitet Trainingsdaten für das Modell auf; die Engine soll Repositories von Entwicklern analysieren.",
     independence:
@@ -302,7 +302,7 @@ export const sentinelEngineCopy = {
       },
       {
         title: "Modellgestützte Sicherheitsanalyse",
-        text: "Analysen mit Quantum Sentinel-Alpha koordinieren und die Antworten des Modells in den Prüfablauf einordnen.",
+        text: "Analysen mit Quantum Sentinel Alpha koordinieren und die Antworten des Modells in den Prüfablauf einordnen.",
       },
       {
         title: "Strukturierte Schwachstellenbefunde",
@@ -333,7 +333,7 @@ export const sentinelEngineCopy = {
       },
       {
         title: "Inferenzschicht",
-        text: "Den Ablauf mit Quantum Sentinel-Alpha verbinden.",
+        text: "Den Ablauf mit Quantum Sentinel Alpha verbinden.",
         output: "Mögliche Befunde",
       },
       {
@@ -381,18 +381,18 @@ export const sentinelEngineCopy = {
           "Ungeprüfter möglicher Befund; kein ergänzender Check wurde ausgeführt.",
       },
     ],
-    modelTitle: "Analyse durch Quantum Sentinel-Alpha",
+    modelTitle: "Analyse durch Quantum Sentinel Alpha",
     modelText:
-      "Quantum Sentinel übernimmt die modellseitige Sicherheitsanalyse. Die Engine soll den Ablauf darum herum bereitstellen. Als Modellbasis ist Qwen3.5-9B ausgewählt. Die Trainingsdaten für den spezialisierten QLoRA-Adapter sind freigegeben und die Trainingspipeline ist bereit, trainiert wurde der Adapter aber noch nicht. Die Engine trainiert kein eigenes Basismodell.",
+      "Quantum Sentinel Alpha ist das trainierte Modell zur Prüfung von Codeausschnitten. Es basiert auf Ornith-1.5-9B und wurde mit Sentinel Garden v6 angepasst. Die geplante Engine soll den Ablauf für ganze Repositories bereitstellen.",
     modelPriorities:
-      "Derzeit stehen die Erkennung und Lokalisierung von Schwachstellen sowie angemessene Unsicherheit im Vordergrund. Bei unzureichenden Belegen soll das Modell auf eine Aussage verzichten. Der erste Trainingslauf umfasst außerdem minimale Patches, gelernt an geprüften Upstream-Fixes. Verbesserungen der Modellqualität sind noch nicht durch abgeschlossene Vergleichsbenchmarks belegt.",
+      "Die bisherigen Entwicklungsergebnisse zeigen gegenüber dem Basismodell höheren Recall und mehr Fehlalarme. Lassen Sie generierte Befunde und Patches vor dem Einsatz prüfen.",
     roadmapTitle: "Die Modellvalidierung kommt vor der Engine",
     roadmapText:
-      "Entwicklungsfolge aus Masterplan v1.4 vom 6. November 2026. Veröffentlichungstermine sind nicht angekündigt.",
+      "Die Engine bleibt ein eigener, geplanter Schritt nach der Modellqualifikation.",
     milestones: [
       {
         title: "Modellqualität nachweisen",
-        text: "Quantum Sentinel-Alpha mit den freigegebenen, auditierten Daten trainieren und unter gleichen Bedingungen mit dem unveränderten Basismodell vergleichen.",
+        text: "Die unabhängige Prüfung der Forschungsvorschau und den BF16-Ladetest abschließen.",
       },
       {
         title: "Modell lokal bereitstellen",

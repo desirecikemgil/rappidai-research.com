@@ -142,9 +142,7 @@ The [reviewed Sentinel status](https://github.com/rappidAI-Research/quantum-sent
 explicitly leaves the repository license open, including redistribution of
 project-authored synthetic evaluation cases. Public visibility is not a reuse
 grant. Qwen candidates have their own upstream licenses; these do not license
-Sentinel-authored code, data or future adapters. No trained Sentinel artifact
-or artifact license exists. Echelon also has no trained model release or
-artifact license.
+Sentinel-authored code, data or future adapters. The selected Quantum Sentinel Alpha checkpoint exists. Its weights are pending redistribution clearance and their release license is unresolved. See the [merged-weight review](https://github.com/rappidAI-Research/quantum-sentinel-alpha/pull/28). Echelon remains separate and has no artifact license.
 
 A future model or adapter release must record its own terms, exact covered
 files and revisions, upstream model obligations, data approvals and provenance.

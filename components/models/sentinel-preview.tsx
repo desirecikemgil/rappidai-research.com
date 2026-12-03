@@ -1,590 +1,429 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { ActionLink } from "@/components/ui/action-link";
-import { modelListName } from "@/content/models";
-import { sentinelPreview } from "@/content/sentinel";
-import { localizeContent, localizePath, t, type Locale } from "@/lib/i18n";
+import {
+  sentinelEvidence as evidence,
+  sentinelPreview,
+  sentinelPublicationPath,
+  sentinelRelease,
+  sentinelRepository,
+} from "@/content/sentinel";
+import { localizePath, type Locale } from "@/lib/i18n";
+import {
+  DatasetFigures,
+  DiscriminationFigure,
+  EvidenceLink,
+  GenerationFigures,
+  number,
+  percent,
+  tr,
+} from "./sentinel-figures";
 import styles from "./sentinel.module.css";
 
-/** The planned report fields, derived from the published training objectives. */
-function PlannedReport({ locale }: { locale: Locale }) {
-  const rows: [string, string, string?][] = [
-    ["location", "<file>:<line range>"],
-    ["cwe", "CWE-<id>", t(locale, "when evidence is sufficient")],
-    ["evidence", t(locale, "data flow · trust boundary")],
-    ["remediation", t(locale, "concrete mitigation")],
-    ["patch", t(locale, "minimal, security-focused"), t(locale, "optional")],
-    ["verification", t(locale, "tests · re-analysis")],
-  ];
+const overviewLinks = [
+  ["overview", ["Overview", "Überblick"]],
+  ["performance", ["Performance", "Leistung"]],
+  ["architecture", ["Architecture", "Architektur"]],
+  ["training", ["Training", "Training"]],
+  ["research", ["Research", "Forschung"]],
+  ["usage", ["Usage and limits", "Nutzung und Grenzen"]],
+] as const;
+
+const flow = [
+  ["Ornith-1.5-9B", ["Pinned text foundation", "Festgelegtes Basismodell"]],
+  ["QLoRA", ["NF4 base · BF16 compute", "NF4-Basismodell · BF16-Berechnung"]],
+  [
+    "E2",
+    ["Decision-weighted supervision", "Entscheidungsgewichtetes Training"],
+  ],
+  [
+    "Checkpoint 200",
+    ["Full Garden v6 cohort", "Vollständiger Garden-v6-Datensatz"],
+  ],
+  [
+    "JSON",
+    ["Structured security analysis", "Strukturierte Sicherheitsanalyse"],
+  ],
+] as const;
+
+function Architecture({ locale }: { locale: Locale }) {
   return (
-    <figure className={`m-0 ${styles.heroWindow}`}>
-      <div className="window window-dark">
-        <div className="window-bar">
-          <span>sentinel · report.json</span>
-          <span>JSON / SARIF</span>
-        </div>
-        <div
-          className={styles.schema}
-          role="group"
-          aria-label={t(locale, "Planned report format")}
-        >
-          <p className={styles.c}>
-            {"// "}
-            {t(locale, "Planned report format")}
-          </p>
-          <p>
-            <span className={styles.k}>finding</span> {"{"}
-          </p>
-          <dl>
-            {rows.map(([key, value, note]) => (
-              <div key={key}>
-                <dt className={styles.k}>{key}</dt>
-                <dd>
-                  <span className={styles.v}>{value}</span>
-                  {note ? (
-                    <span className={styles.c}>{`// ${note}`}</span>
-                  ) : null}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p>{"}"}</p>
-        </div>
-        <div className={styles.schemaFoot} aria-label={t(locale, "Decision")}>
-          <span className={styles.decision}>
-            {t(locale, "Evidence-backed finding")}
-          </span>
-          <span className={styles.decision}>{t(locale, "Rejected")}</span>
-          <span className={styles.decision}>{t(locale, "Abstained")}</span>
-        </div>
+    <figure className={styles.flow}>
+      <div className={styles.flowInput}>
+        <strong>Sentinel Garden v6</strong>
+        <span>
+          {tr(locale, [
+            "Detection and patch supervision",
+            "Trainingsbeispiele zur Erkennung und für Patches",
+          ])}
+        </span>
       </div>
-      <figcaption className={styles.illustrative}>
-        {t(
-          locale,
-          "Illustration of the planned output structure, derived from the training objectives. Not model output; no Sentinel weights are available yet.",
-        )}
+      <svg className={styles.feed} viewBox="0 0 16 24" aria-hidden="true">
+        <path d="M8 0v21m-5-5 5 5 5-5" />
+      </svg>
+      <ol>
+        {flow.map(([name, description], index) => (
+          <li key={name}>
+            <strong>{name}</strong>
+            <span>{tr(locale, description)}</span>
+            {index === 2 ? (
+              <span className={styles.mobileInput}>Sentinel Garden v6</span>
+            ) : null}
+            {index < flow.length - 1 ? (
+              <svg viewBox="0 0 18 18" aria-hidden="true">
+                <path d="M1 9h15m-5-5 5 5-5 5" />
+              </svg>
+            ) : null}
+          </li>
+        ))}
+      </ol>
+      <figcaption>
+        {tr(locale, [
+          "Garden v6 supplies the supervision. E2 changes the training objective while retaining the Foundation’s transformer architecture.",
+          "Garden v6 liefert die Trainingsbeispiele. E2 verändert die Verlustfunktion und behält die Transformer-Architektur des Basismodells bei.",
+        ])}
       </figcaption>
     </figure>
   );
 }
 
-export function SentinelHero({
-  locale,
-  detail = false,
-}: {
-  locale: Locale;
-  detail?: boolean;
-}) {
-  const c = localizeContent(sentinelPreview, locale);
-  const modelPath = localizePath("/models/quantum-sentinel-alpha", locale);
-  return (
-    <section className={styles.hero} aria-labelledby="sentinel-title">
-      {detail ? (
-        <div className={`page-shell ${styles.back}`}>
-          <Link href={localizePath("/models", locale)}>
-            {t(locale, "All models")}
-          </Link>
-        </div>
-      ) : null}
-      <div className={`page-shell ${styles.heroGrid}`}>
-        <div className={styles.heroCopy}>
-          <h1 id="sentinel-title" className={styles.title}>
-            <span className={styles.titleLead}>Quantum</span>{" "}
-            <span className={styles.word}>Sentinel-Alpha</span>
-          </h1>
-          <p className={styles.tagline}>{c.description}</p>
-          <p className={styles.summary}>{c.summary}</p>
-          <div className={styles.actions}>
-            <ActionLink href={detail ? "#overview" : modelPath}>
-              {detail ? t(locale, "Explore the research plan") : c.explore}
-            </ActionLink>
-            <ActionLink
-              href={detail ? "#roadmap" : `${modelPath}#roadmap`}
-              variant="secondary"
-            >
-              {c.roadmapLink}
-            </ActionLink>
-          </div>
-        </div>
-        <PlannedReport locale={locale} />
-      </div>
-      <div className={`page-shell ${styles.heroFacts}`}>
-        <dl className="facts">
-          <div>
-            <dt>{t(locale, "Status")}</dt>
-            <dd>{c.status}</dd>
-          </div>
-          <div>
-            <dt>{t(locale, "Release timing")}</dt>
-            <dd>{t(locale, "No revised date announced")}</dd>
-          </div>
-          <div>
-            <dt>{t(locale, "Foundation")}</dt>
-            <dd>
-              {c.primaryFoundation}
-              <span className={styles.factNote}>
-                {t(
-                  locale,
-                  "Selected 4 November 2026 at a pinned revision; not yet evaluated.",
-                )}
-              </span>
-            </dd>
-          </div>
-          <div>
-            <dt>{t(locale, "Primary languages")}</dt>
-            <dd>{c.languages.join(" · ")}</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-  );
-}
-
-export function SentinelCapabilities({ locale }: { locale: Locale }) {
-  const c = localizeContent(sentinelPreview, locale);
-  return (
-    <section
-      id="capabilities"
-      className="page-shell section"
-      aria-labelledby="sentinel-capabilities-title"
-    >
-      <div className="section-head split">
-        <div>
-          <p className="kicker">{t(locale, "Security training objectives")}</p>
-          <h2 id="sentinel-capabilities-title" className="display-section">
-            {c.capabilitiesTitle}
-          </h2>
-        </div>
-        <p className={styles.notice}>{c.capabilitiesNotice}</p>
-      </div>
-      <ol className={styles.objectives} data-stagger>
-        {c.capabilities.map((capability) => (
-          <li key={capability.title}>
-            <h3>{capability.title}</h3>
-            <p>{capability.text}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-export function SentinelArchitecture({
-  locale,
-  detail = false,
-}: {
-  locale: Locale;
-  detail?: boolean;
-}) {
-  const c = localizeContent(sentinelPreview, locale);
-  const modelSteps = new Set([3, 4]);
-  const engineLabel = t(locale, "Context + deterministic tools");
-  const modelLabel = t(locale, "Standalone model");
-  return (
-    <section
-      id="architecture"
-      className="band"
-      aria-labelledby="sentinel-architecture-title"
-    >
-      <div className="page-shell section">
-        <div className="section-head split">
-          <div>
-            <p className="kicker">{t(locale, "Planned architecture")}</p>
-            <h2 id="sentinel-architecture-title" className="display-section">
-              {c.architectureTitle}
-            </h2>
-          </div>
-          <p>{c.architectureText}</p>
-        </div>
-
-        <div className={styles.lanes} data-reveal>
-          <div className={styles.laneHeads} aria-hidden="true">
-            <div>
-              <strong>Sentinel Engine</strong>
-              <span>{engineLabel}</span>
-            </div>
-            <div>
-              <strong>Quantum Sentinel</strong>
-              <span>{modelLabel}</span>
-            </div>
-          </div>
-          <div className={styles.stepsWrap}>
-            <svg
-              className={styles.flow}
-              viewBox="0 0 800 200"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path
-                d="M50 50H300V150H500V50H750"
-                fill="none"
-                vectorEffect="non-scaling-stroke"
-              />
-            </svg>
-            <ol
-              className={styles.steps}
-              aria-label={t(locale, "Planned Sentinel review pipeline")}
-            >
-              {c.pipeline.map((step, i) => {
-                const model = modelSteps.has(i);
-                return (
-                  <li
-                    key={step.title}
-                    className={`${styles.step} ${model ? styles.model : ""}`}
-                    style={
-                      {
-                        "--col": i + 1,
-                        "--row": model ? 2 : 1,
-                      } as CSSProperties
-                    }
-                  >
-                    <span className={styles.stepNo} aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    <h3>{step.title}</h3>
-                    {detail ? <p>{step.text}</p> : null}
-                    <span className={styles.lane}>
-                      {model ? "Quantum Sentinel" : "Sentinel Engine"}
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </div>
-
-        <div className={styles.systems}>
-          <article>
-            <p className={styles.label}>{modelLabel}</p>
-            <h3>Quantum Sentinel Model</h3>
-            <p className={styles.tasks}>
-              {c.modelTasks.split(" · ").join(", ")}
-            </p>
-          </article>
-          <article>
-            <p className={styles.label}>{engineLabel}</p>
-            <h3>Sentinel Engine</h3>
-            <p className={styles.tasks}>
-              {c.engineTasks.split(" · ").join(", ")}
-            </p>
-            <ActionLink
-              href={localizePath("/tools/sentinel-engine", locale)}
-              variant="text"
-            >
-              {t(locale, "Explore Sentinel Engine")}
-            </ActionLink>
-          </article>
-        </div>
-        <p className={styles.reason}>{c.architectureReason}</p>
-      </div>
-    </section>
-  );
-}
-
-export function SentinelRoadmap({
-  locale,
-  detail = false,
-}: {
-  locale: Locale;
-  detail?: boolean;
-}) {
-  const c = localizeContent(sentinelPreview, locale);
-  return (
-    <section
-      id="roadmap"
-      className="page-shell section"
-      aria-labelledby="sentinel-roadmap-title"
-    >
-      <div className="section-head split">
-        <div>
-          <p className="kicker">{t(locale, "Development plan")}</p>
-          <h2 id="sentinel-roadmap-title" className="display-section">
-            {c.roadmapTitle}
-          </h2>
-        </div>
-        <p>{c.roadmapText}</p>
-      </div>
-      <div className={styles.target}>
-        <div>
-          <p className={styles.label}>{t(locale, "Release timing")}</p>
-          <h3>{t(locale, "No revised date announced")}</h3>
-        </div>
-        <p>{c.targetNotice}</p>
-      </div>
-      <ol className={styles.roadmap} data-stagger>
-        {c.phases.map((phase) => (
-          <li
-            key={phase.title}
-            className={phase.current ? styles.focus : undefined}
-          >
-            <span className={styles.node} aria-hidden="true" />
-            <h3>{phase.title}</h3>
-            <p>{phase.state}</p>
-          </li>
-        ))}
-      </ol>
-      {!detail ? (
-        <div className={styles.roadmapLink}>
-          <Link
-            className="text-link"
-            href={localizePath("/models/quantum-sentinel-alpha", locale)}
-          >
-            {c.explore}
-          </Link>
-        </div>
-      ) : null}
-    </section>
-  );
-}
-
-export function SentinelCard({ locale }: { locale: Locale }) {
-  const c = localizeContent(sentinelPreview, locale);
-  return (
-    <article className={`${styles.card} model-index-sentinel`}>
-      <Link
-        className={styles.cardLink}
-        href={localizePath("/models/quantum-sentinel-alpha", locale)}
-      >
-        <div className={styles.cardCopy}>
-          <p className={styles.cardStatus}>
-            <span className="chip">{c.status}</span>
-          </p>
-          <h3>{modelListName("quantum-sentinel-alpha")}</h3>
-          <p>
-            {t(
-              locale,
-              "Specialized for vulnerability detection, localization, classification, remediation and secure code review. Alpha is in development; these are training objectives.",
-            )}
-          </p>
-          <span className={styles.cardAction}>{c.explore}</span>
-        </div>
-        <dl className={`facts ${styles.cardMeta}`}>
-          <div>
-            <dt>{t(locale, "Model")}</dt>
-            <dd>{t(locale, "Security-specialized code model")}</dd>
-          </div>
-          <div>
-            <dt>{t(locale, "Release timing")}</dt>
-            <dd>{t(locale, "No revised date announced")}</dd>
-          </div>
-          <div>
-            <dt>{t(locale, "Release")}</dt>
-            <dd>{t(locale, "Local-first · Open weights planned")}</dd>
-          </div>
-        </dl>
-      </Link>
-    </article>
-  );
-}
-
 export function SentinelPreview({ locale }: { locale: Locale }) {
-  const c = localizeContent(sentinelPreview, locale);
-  const dossiers = [
-    {
-      id: "foundation",
-      label: "Foundation",
-      title: c.foundationTitle,
-      text: c.foundationText,
-      extra: c.languageNotice,
-    },
-    {
-      id: "data",
-      label: "Training data",
-      title: c.gardenTitle,
-      text: c.gardenText,
-      extra: null,
-    },
-    {
-      id: "training",
-      label: "Training approach",
-      title: c.trainingTitle,
-      text: c.trainingText,
-      extra: null,
-    },
-    {
-      id: "local-first",
-      label: "Local-first / Planned release",
-      title: c.localTitle,
-      text: c.localText,
-      extra: c.hardwareNotice,
-    },
-  ];
+  const researchPath = localizePath(sentinelPublicationPath, locale);
+  const a = evidence.architecture;
+  const g = evidence.generation;
+  const d = evidence.splits.development;
+  const highlights = [
+    [["Vulnerability recall", "Schwachstellen-Recall"], g.metrics.recall],
+    [["Decision accuracy", "Entscheidungsgenauigkeit"], g.metrics.accuracy],
+    [["False-positive rate", "Fehlalarmrate"], g.metrics.falsePositiveRate],
+  ] as const;
+  const facts = [
+    [
+      ["Stage", "Stand"],
+      tr(locale, ["Research Preview", "Forschungsvorschau"]),
+    ],
+    [["Foundation", "Basismodell"], sentinelPreview.primaryFoundation],
+    [
+      ["Text parameters", "Textparameter"],
+      tr(locale, ["8.95 billion", "8,95 Milliarden"]),
+    ],
+    [
+      ["Code languages", "Programmiersprachen"],
+      sentinelPreview.languages.join(" · "),
+    ],
+  ] as const;
+  const technical = [
+    [
+      ["Text architecture", "Textarchitektur"],
+      tr(locale, [
+        `${a.textLayers} layers · ${a.gatedDeltaNetLayers} Gated DeltaNet · ${a.fullAttentionLayers} full attention`,
+        `${a.textLayers} Schichten · ${a.gatedDeltaNetLayers} Gated DeltaNet · ${a.fullAttentionLayers} volle Aufmerksamkeit`,
+      ]),
+    ],
+    [
+      ["Adapter configuration", "Adapterkonfiguration"],
+      `LoRA ${tr(locale, ["rank", "Rang"])} ${a.rank} · alpha ${a.alpha} · dropout ${number(locale, a.dropout, 2)}`,
+    ],
+    [
+      ["Trainable parameters", "Trainierbare Parameter"],
+      `${number(locale, a.trainableParameters)} · ${a.targetModules} ${tr(locale, ["target projections", "Zielprojektionen"])}`,
+    ],
+    [
+      ["Decision-token weight", "Gewicht des Entscheidungstokens"],
+      `${a.decisionWeight}×`,
+    ],
+    [
+      ["Sequence limit", "Sequenzlimit"],
+      `${number(locale, a.sequenceTokens)} Tokens`,
+    ],
+    [["Training hardware", "Trainingshardware"], a.hardware],
+  ] as const;
   return (
-    <>
-      <SentinelHero locale={locale} detail />
-      <nav className={styles.jump} aria-label={t(locale, "Explore this page")}>
+    <div className={styles.page}>
+      <section className={styles.opening} aria-labelledby="sentinel-title">
         <div className="page-shell">
-          {[
-            ["overview", "Overview"],
-            ["model-card", "Model card"],
-            ["capabilities", "Training objectives"],
-            ["architecture", "Architecture"],
-            ["foundation", "Foundation"],
-            ["data", "Training data"],
-            ["training", "Training approach"],
-            ["local-first", "Local-first"],
-            ["roadmap", "Development plan"],
-          ].map(([id, label]) => (
-            <Link key={id} href={`#${id}`}>
-              {t(locale, label)}
-            </Link>
-          ))}
-        </div>
-      </nav>
-      <section
-        id="overview"
-        className={`page-shell section ${styles.overview}`}
-        aria-labelledby="sentinel-overview-title"
-      >
-        <div>
-          <p className="kicker">Quantum Sentinel 1 / Alpha</p>
-          <h2 id="sentinel-overview-title">
-            {t(locale, "Source-code security with verifiable evidence")}
-          </h2>
-        </div>
-        <div>
-          <p>{c.overview}</p>
-          <dl className={`facts ${styles.metadata}`}>
-            {[
-              ["Status", c.status],
-              ["Release timing", t(locale, "No revised date announced")],
-              ["Foundation", c.primaryFoundation],
-            ].map(([label, value]) => (
-              <div key={label}>
-                <dt>{t(locale, label)}</dt>
+          <Link
+            className={styles.breadcrumb}
+            href={localizePath("/models", locale)}
+          >
+            {tr(locale, ["All models", "Alle Modelle"])}
+          </Link>
+          <div className={styles.hero}>
+            <div>
+              <p className={styles.eyebrow}>
+                {tr(locale, [
+                  "Security language model",
+                  "Sprachmodell für Quellcode-Sicherheit",
+                ])}
+              </p>
+              <h1 id="sentinel-title">{sentinelPreview.name}</h1>
+              <p className={styles.subtitle}>
+                {tr(locale, [
+                  "Specialized intelligence for source code security.",
+                  "Spezialisiert auf die Sicherheit von Quellcode.",
+                ])}
+              </p>
+              <p className={styles.lede}>
+                {tr(locale, [
+                  "A trained research model for defensive review of code excerpts. It flags potential vulnerabilities, proposes a CWE and line range, and can abstain when the available evidence is insufficient.",
+                  "Ein trainiertes Forschungsmodell für die defensive Prüfung von Codeausschnitten. Es meldet mögliche Schwachstellen mit CWE und Zeilenbereich und kann sich bei unzureichenden Belegen enthalten.",
+                ])}
+              </p>
+              <div className={styles.actions}>
+                <ActionLink href={researchPath}>
+                  {tr(locale, [
+                    "Read the research note",
+                    "Forschungsnotiz lesen",
+                  ])}
+                </ActionLink>
+                <ActionLink
+                  href={sentinelRelease.repository}
+                  variant="secondary"
+                  external
+                >
+                  Hugging Face
+                </ActionLink>
+                <ActionLink href={sentinelRepository} variant="text" external>
+                  GitHub
+                </ActionLink>
+              </div>
+              <p className={styles.availability}>
+                {tr(locale, [
+                  "Model weights are pending release clearance.",
+                  "Die Freigabe der Modellgewichte steht aus.",
+                ])}
+              </p>
+            </div>
+            <aside
+              className={styles.measurement}
+              aria-label={tr(locale, [
+                "Development-set results",
+                "Ergebnisse im Entwicklungssatz",
+              ])}
+            >
+              <p>
+                {tr(locale, [
+                  "Development-set results",
+                  "Ergebnisse im Entwicklungssatz",
+                ])}{" "}
+                · {d.cases} {tr(locale, ["cases", "Fälle"])}
+              </p>
+              <dl>
+                {highlights.map(([label, m]) => (
+                  <div key={label[0]}>
+                    <dt>{tr(locale, label)}</dt>
+                    <dd>
+                      <strong>{percent(locale, m.e2)}</strong>
+                      <span>
+                        {"Ornith"} {percent(locale, m.foundation)}
+                      </span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+          </div>
+          <dl className={`facts ${styles.facts}`}>
+            {facts.map(([label, value]) => (
+              <div key={label[0]}>
+                <dt>{tr(locale, label)}</dt>
                 <dd>{value}</dd>
               </div>
             ))}
           </dl>
+          <nav
+            className={styles.sectionNav}
+            aria-label={tr(locale, ["On this page", "Auf dieser Seite"])}
+          >
+            {overviewLinks.map(([id, label]) => (
+              <a key={id} href={`#${id}`}>
+                {tr(locale, label)}
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
-      <section
-        id="model-card"
-        className={`page-shell section ${styles.dossier}`}
-        aria-labelledby="sentinel-model-card-title"
-      >
-        <div>
-          <p className="kicker">{t(locale, "Technical record")}</p>
-          <h2 id="sentinel-model-card-title">{c.modelCardTitle}</h2>
-          <p className={styles.note}>{c.modelCardText}</p>
+
+      <section className={`page-shell ${styles.section}`} id="overview">
+        <div className={styles.sectionHeading}>
+          <h2>{tr(locale, ["Source-code review", "Prüfung von Quellcode"])}</h2>
+          <p>
+            {tr(locale, [
+              "The standalone model evaluates an excerpt and the context you provide. A finding contains a candidate CWE, a line span and short evidence. It is designed to support maintainers, security reviewers and researchers examining code they are authorized to review.",
+              "Das eigenständige Modell bewertet einen Codeausschnitt und den bereitgestellten Kontext. Ein Befund enthält eine mögliche CWE, einen Zeilenbereich und eine kurze Begründung. Es unterstützt Maintainer, Sicherheitsteams und Forschende bei der Prüfung von Code, für den sie autorisiert sind.",
+            ])}
+          </p>
         </div>
-        <dl className="m-0 border-b border-line">
-          {c.modelCard.map((row) => (
-            <div
-              key={row.label}
-              className="grid gap-2 border-t border-line py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6"
-            >
-              <dt className="ui-label">{row.label}</dt>
-              <dd className="m-0 text-sm leading-6 break-words text-ink-soft">
-                {row.value}
-              </dd>
+        <p className={styles.statement} id="capabilities">
+          {tr(locale, [
+            "Use it as a second review pass alongside human inspection and static analysis. Repository indexing, context retrieval, and automated verification belong to the separately planned Sentinel Engine.",
+            "Setzen Sie das Modell als zweite Prüfinstanz neben manueller Kontrolle und statischer Analyse ein. Repository-Indexierung, Kontextsuche und automatisierte Verifikation gehören zur separat geplanten Sentinel Engine.",
+          ])}{" "}
+          <Link
+            className="text-link"
+            href={localizePath("/tools/sentinel-engine", locale)}
+          >
+            Sentinel Engine
+          </Link>
+        </p>
+      </section>
+
+      <div className={styles.paper}>
+        <section className={`page-shell ${styles.section}`} id="performance">
+          <div className={styles.sectionHeading}>
+            <h2>
+              {tr(locale, [
+                "Performance against Ornith",
+                "Leistung im Vergleich zu Ornith",
+              ])}
+            </h2>
+            <p>
+              {tr(locale, [
+                "Both models saw the same 239 Garden v6 development cases. The chart compares greedy Ornith generation with calibrated E2 generation. The development split informed checkpoint selection. Independent release qualification is pending.",
+                "Beide Modelle wurden mit denselben 239 Entwicklungsfällen aus Garden v6 ausgewertet. Das Diagramm vergleicht Ornith mit Greedy-Decoding und kalibriertes E2. Die Entwicklungsmenge diente der Checkpoint-Auswahl. Die unabhängige Freigabeprüfung steht aus.",
+              ])}
+            </p>
+          </div>
+          <GenerationFigures locale={locale} />
+          <p className={styles.statement}>
+            {tr(locale, [
+              `E2 detected ${g.counts.e2.truePositives} of ${d.findings} findings and met the strict CWE-and-location criterion on ${g.counts.e2.strictHits}. It flagged ${g.counts.e2.falsePositives} of ${d.negatives} negatives, compared with ${g.counts.foundation.falsePositives} for Ornith.`,
+              `E2 erkannte ${g.counts.e2.truePositives} von ${d.findings} Schwachstellen. In ${g.counts.e2.strictHits} Fällen stimmten auch CWE und Zeilenbereich. E2 meldete ${g.counts.e2.falsePositives} von ${d.negatives} Negativfällen fälschlich, Ornith ${g.counts.foundation.falsePositives}.`,
+            ])}
+          </p>
+          <DiscriminationFigure locale={locale} />
+          <EvidenceLink locale={locale} />
+        </section>
+      </div>
+
+      <section className={`page-shell ${styles.section}`} id="architecture">
+        <div id="model-card" />
+        <div className={styles.sectionHeading}>
+          <h2>
+            {tr(locale, [
+              "Architecture and E2 training",
+              "Architektur und E2-Training",
+            ])}
+          </h2>
+          <p id="foundation">
+            {tr(locale, [
+              "Ornith-1.5-9B provides the Qwen3.5-derived text backbone. E2 is a training configuration for a low-rank adapter. It gives the decision token greater weight because it occupies a small share of the supervised response.",
+              "Ornith-1.5-9B liefert das von Qwen3.5 abgeleitete Textmodell. E2 ist die Trainingskonfiguration für einen Low-Rank-Adapter. Sie gewichtet das Entscheidungstoken stärker, weil es nur einen kleinen Teil der Trainingsantwort ausmacht.",
+            ])}
+          </p>
+        </div>
+        <Architecture locale={locale} />
+        <dl className={styles.technical}>
+          {technical.map(([label, value]) => (
+            <div key={label[0]}>
+              <dt>{tr(locale, label)}</dt>
+              <dd>{value}</dd>
             </div>
           ))}
         </dl>
+        <p className={styles.source}>
+          <a className="text-link" href={evidence.sources.foundation.url}>
+            {tr(locale, ["Foundation revision", "Revision des Basismodells"])}
+          </a>
+          {" · "}
+          <a className="text-link" href={evidence.sources.trainingConfig.url}>
+            {tr(locale, [
+              "Pinned E2 configuration",
+              "Festgelegte E2-Konfiguration",
+            ])}
+          </a>
+        </p>
       </section>
-      <SentinelCapabilities locale={locale} />
-      <SentinelArchitecture locale={locale} detail />
-      {dossiers.map((item) => (
-        <section
-          key={item.id}
-          id={item.id}
-          className={`page-shell section ${styles.dossier}`}
-          aria-labelledby={`sentinel-${item.id}-title`}
-        >
-          <div>
-            <p className="kicker">{t(locale, item.label)}</p>
-            <h2 id={`sentinel-${item.id}-title`}>{item.title}</h2>
+
+      <div className={styles.paper}>
+        <section className={`page-shell ${styles.section}`} id="training">
+          <div className={styles.sectionHeading}>
+            <h2>{tr(locale, ["Sentinel Garden v6", "Sentinel Garden v6"])}</h2>
+            <p id="garden">
+              {tr(locale, [
+                `The authorized cohort covers ${number(locale, evidence.training.repositories)} repositories. Reviewed upstream fixes supply hard negatives and patch supervision. Cases with missing decisive context teach the model to abstain. Review, provenance and source approvals govern inclusion.`,
+                `Der freigegebene Datensatz umfasst ${number(locale, evidence.training.repositories)} Repositories. Geprüfte Upstream-Fixes liefern schwierige Negativbeispiele und Patch-Ziele. Fälle ohne entscheidenden Kontext trainieren die Enthaltung. Prüfungen, Herkunftsnachweise und Quellenfreigaben bestimmen, welche Beispiele aufgenommen werden.`,
+              ])}
+            </p>
           </div>
-          <div>
-            <p>{item.text}</p>
-            {item.id === "data" || item.id === "training" ? (
-              <dl className={`facts ${styles.metadata}`}>
-                {(item.id === "data" ? c.gardenFacts : c.trainingFacts).map(
-                  (fact) => (
-                    <div key={fact.label}>
-                      <dt>{fact.label}</dt>
-                      <dd>{fact.value}</dd>
-                    </div>
-                  ),
-                )}
-              </dl>
-            ) : null}
-            {item.id === "data" ? (
-              <Link
-                className="text-link mt-6 inline-flex"
-                href={localizePath("/resources/data-and-training", locale)}
-              >
-                {t(locale, "How the dataset is built and checked")}
-              </Link>
-            ) : null}
-            {item.id === "local-first" ? (
-              <ul className={styles.artifacts}>
-                {c.artifacts.map((artifact) => (
-                  <li key={artifact}>
-                    {artifact}
-                    <span className="chip">{t(locale, "Planned")}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {item.extra ? <p className={styles.note}>{item.extra}</p> : null}
-          </div>
+          <DatasetFigures locale={locale} />
+          <p className={styles.statement}>
+            {tr(locale, [
+              "Rule v2 screened eligible development results, then ranked by decision accuracy, false-positive rate, strict recall and earlier step. The selected checkpoint is the original full-cohort E2 at step 200. Calibration was fitted on training validation.",
+              "Auswahlregel v2 prüfte die Mindestanforderungen und ordnete die geeigneten Ergebnisse nach Entscheidungsgenauigkeit, Fehlalarmrate, striktem Recall und früherem Checkpoint. Ausgewählt wurde das ursprüngliche E2 bei Schritt 200. Die Kalibrierung wurde auf der Trainingsvalidierungsmenge bestimmt.",
+            ])}
+          </p>
+          <a className="text-link" href={evidence.sources.gardenV6.url}>
+            {tr(locale, [
+              "Garden v6 documentation",
+              "Dokumentation zu Garden v6",
+            ])}
+          </a>
         </section>
-      ))}
-      <SentinelRoadmap locale={locale} detail />
-      <section
-        className={styles.research}
-        aria-labelledby="sentinel-research-title"
-      >
-        <div className={`page-shell section ${styles.dossier}`}>
-          <div>
-            <p className="kicker">{t(locale, "Research status")}</p>
-            <h2 id="sentinel-research-title">
-              {t(locale, "Development status and open questions")}
-            </h2>
-          </div>
-          <div>
-            <p>{c.researchNotice}</p>
-            <p className={styles.note}>{c.safetyText}</p>
-            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-              <Link
-                href={localizePath(
-                  "/resources/publications/from-audited-records-to-approved-training-data",
-                  locale,
-                )}
-                className="text-link"
-              >
-                {t(locale, "Research note: approved training data")}
-              </Link>
-              <Link
-                href={localizePath(
-                  "/resources/publications/building-a-vulnerability-fix-dataset-you-can-check",
-                  locale,
-                )}
-                className="text-link"
-              >
-                {t(locale, "Research note: building Sentinel Garden")}
-              </Link>
-              <Link
-                href={localizePath(
-                  "/resources/publications/false-positive-problem-in-ai-vulnerability-detection",
-                  locale,
-                )}
-                className="text-link"
-              >
-                {t(locale, "Research note: the false positive problem")}
-              </Link>
-              <Link
-                href={localizePath("/models", locale)}
-                className="text-link"
-              >
-                {t(locale, "All models")}
-              </Link>
-            </div>
-          </div>
+      </div>
+
+      <section className={`page-shell ${styles.section}`} id="research">
+        <div className={styles.sectionHeading}>
+          <h2>{tr(locale, ["Research findings", "Forschungsergebnisse"])}</h2>
+          <p>
+            {tr(locale, [
+              "Early fine-tuning exposed large changes in recall and false alarms between checkpoints. Decision-weighted training improved the measured operating point. Subsequent checkpoint averaging, pairwise ranking and a lower learning rate did not replace the E2 reference under the recorded criteria.",
+              "Die ersten Trainingsläufe zeigten starke Schwankungen bei Recall und Fehlalarmen zwischen Checkpoints. Die stärkere Gewichtung der Entscheidung verbesserte den gemessenen Arbeitspunkt. Checkpoint-Mittelung, paarweises Ranking und eine niedrigere Lernrate erfüllten die festgelegten Kriterien für einen Wechsel von E2 nicht.",
+            ])}
+          </p>
         </div>
+        <p className={styles.statement} id="roadmap">
+          {tr(locale, [
+            "DSO1 and DSO2 investigated score ranking, region-first supervision and the role of context. Sentinel Garden v7 continues this research separately. Its experiments do not change the selected checkpoint or the reported Alpha results.",
+            "DSO1 und DSO2 untersuchten die Rangfolge der Scores, Supervision mit vorangestellten Codebereichen und die Rolle des Kontexts. Sentinel Garden v7 führt diese Forschung separat weiter. Die Experimente ändern weder den ausgewählten Checkpoint noch die hier berichteten Alpha-Ergebnisse.",
+          ])}
+        </p>
+        <ActionLink href={researchPath} variant="secondary">
+          {tr(locale, [
+            "Read the methods and findings",
+            "Methoden und Ergebnisse lesen",
+          ])}
+        </ActionLink>
       </section>
-    </>
+
+      <div className={styles.dark}>
+        <section className={`page-shell ${styles.section}`} id="usage">
+          <div className={styles.sectionHeading}>
+            <h2>
+              {tr(locale, ["Usage and limitations", "Nutzung und Grenzen"])}
+            </h2>
+            <p>
+              {tr(locale, [
+                "Local Transformers inference is the prepared release path. The historical calibrated procedure uses a separate decision-boundary policy. The BF16 export, independent loading, and distribution rights still require clearance.",
+                "Der vorbereitete Veröffentlichungsweg sieht lokale Inferenz mit Transformers vor. Die bislang ausgewertete Kalibrierung greift gezielt an der Entscheidungsposition ein. BF16-Export, unabhängiger Ladetest und Vertriebsrechte stehen noch aus.",
+              ])}
+            </p>
+          </div>
+          <ul className={styles.limits}>
+            {[
+              [
+                "The model can miss vulnerabilities and flag corrected code. A no-finding decision does not certify software security.",
+                "Das Modell kann Schwachstellen übersehen und korrigierten Code fälschlich melden. Eine Antwort ohne Befund bescheinigt keine Softwaresicherheit.",
+              ],
+              [
+                "A suggested patch needs manual review and functional and security tests.",
+                "Ein vorgeschlagener Patch benötigt manuelle Prüfung sowie Funktions- und Sicherheitstests.",
+              ],
+              [
+                "The development cohort emphasizes upstream fixes. Performance on routine code and independent samples remains uncertain.",
+                "Im Entwicklungssatz stehen Upstream-Fixes im Vordergrund. Die Leistung bei gewöhnlichem Code und unabhängigen Stichproben bleibt offen.",
+              ],
+            ].map((line) => (
+              <li key={line[0]}>{tr(locale, line as [string, string])}</li>
+            ))}
+          </ul>
+          <a href={`${sentinelRepository}/pull/28`} className={styles.darkLink}>
+            {tr(locale, [
+              "Reproducibility and release preparation",
+              "Reproduzierbarkeit und Release-Vorbereitung",
+            ])}
+          </a>
+        </section>
+      </div>
+    </div>
   );
 }

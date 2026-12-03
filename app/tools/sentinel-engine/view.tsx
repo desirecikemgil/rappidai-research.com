@@ -27,7 +27,7 @@ export function LocalizedSentinelEnginePage({ locale }: { locale: Locale }) {
           },
           {
             label: locale === "de" ? "Modell" : "Model",
-            value: "Quantum Sentinel-Alpha",
+            value: "Quantum Sentinel Alpha",
           },
         ]}
         actions={
@@ -276,7 +276,7 @@ export function LocalizedSentinelEnginePage({ locale }: { locale: Locale }) {
               href={path("/models/quantum-sentinel-alpha")}
               variant="secondary"
             >
-              Quantum Sentinel-Alpha
+              Quantum Sentinel Alpha
             </ActionLink>
             <ActionLink href={path("/research")} variant="secondary">
               {c.researchLink}

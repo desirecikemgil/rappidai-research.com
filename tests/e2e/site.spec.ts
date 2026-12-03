@@ -459,20 +459,24 @@ for (const locale of ["en", "de"] as const) {
   }) => {
     await page.goto(`${prefix}/resources/publications`);
     const covers = page.locator(".publication-cover");
-    await expect(covers).toHaveCount(4);
+    await expect(covers).toHaveCount(5);
     await expect(covers.first()).toHaveAttribute(
       "href",
-      `${prefix}/resources/publications/from-audited-records-to-approved-training-data`,
+      `${prefix}/resources/publications/decision-aware-training-for-code-security`,
     );
     await expect(covers.nth(1)).toHaveAttribute(
       "href",
-      `${prefix}/resources/publications/building-a-vulnerability-fix-dataset-you-can-check`,
+      `${prefix}/resources/publications/from-audited-records-to-approved-training-data`,
     );
     await expect(covers.nth(2)).toHaveAttribute(
       "href",
+      `${prefix}/resources/publications/building-a-vulnerability-fix-dataset-you-can-check`,
+    );
+    await expect(covers.nth(3)).toHaveAttribute(
+      "href",
       `${prefix}/resources/publications/false-positive-problem-in-ai-vulnerability-detection`,
     );
-    await covers.nth(2).click();
+    await covers.nth(3).click();
     await expect(page.locator("h1")).toHaveText(
       locale === "de"
         ? "Das False-Positive-Problem bei der KI-gestützten Erkennung von Schwachstellen"
@@ -547,11 +551,11 @@ for (const locale of ["en", "de"] as const) {
     ).toBeVisible();
 
     await page.goto(`${prefix}/models/quantum-sentinel-alpha`);
-    await expect(page.locator("#model-card")).toContainText(
+    await expect(page.locator("#architecture")).toContainText(
       "40,108,032".replace(/,/g, locale === "de" ? "." : ","),
     );
-    await expect(page.locator("#model-card")).toContainText(
-      locale === "de" ? "1.464" : "1,464",
+    await expect(page.locator("#training")).toContainText(
+      locale === "de" ? "2.024" : "2,024",
     );
   });
 }

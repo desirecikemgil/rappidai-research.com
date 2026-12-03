@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DetectionOutcomesArt } from "@/components/resources/publication-art";
+import { sentinelAlphaNote } from "@/content/sentinel-alpha-note";
+import {
+  SentinelResultsArt,
+  DetectionOutcomesArt,
+} from "@/components/resources/publication-art";
 import { ActionLink } from "@/components/ui/action-link";
 import { ghostCopy, ghostRelease } from "@/content/ghost";
 import { modelListName, models } from "@/content/models";
@@ -26,8 +30,7 @@ const copy = {
     quantum: "Compact language models",
     quantumText:
       "German-language pilots, the Echelon model line and security-focused Sentinel research. Explore the artifacts, methods and development status of each model.",
-    quantumStatus:
-      "Sentinel-Alpha and Echelon in development, two public pilots",
+    quantumStatus: "Two public pilots and ongoing model research",
     ghost: "Security runtime for AI agents",
     ghostText:
       "Run AI agents within explicit boundaries. Ghost combines isolation, approvals and security signals with a record of each session.",
@@ -58,9 +61,6 @@ const copy = {
     latest: "From the lab",
     latestTitle: "Latest research and publications",
     all: "All publications",
-    articleTitle: "From audited records to approved training data",
-    articleText:
-      "How Sentinel Garden grew to 3,427 audited records, how 535 repositories were reviewed and approved, and why Quantum Sentinel-Alpha now has 1,871 approved training examples but no trained model yet.",
     articleType: "Research note",
     read: "Read the research note",
     fpTitle: "The false positive problem in AI vulnerability detection",
@@ -92,8 +92,7 @@ const copy = {
     quantum: "Kompakte Sprachmodelle",
     quantumText:
       "Deutschsprachige Pilotmodelle, die Echelon-Modelllinie und Sicherheitsforschung mit Sentinel. Zu jedem Modell dokumentieren wir Artefakte, Methoden und Entwicklungsstand.",
-    quantumStatus:
-      "Sentinel-Alpha und Echelon in Entwicklung, zwei öffentliche Pilotmodelle",
+    quantumStatus: "Zwei öffentliche Pilotmodelle und laufende Modellforschung",
     ghost: "Security-Runtime für KI-Agenten",
     ghostText:
       "KI-Agenten innerhalb klarer Grenzen ausführen. Ghost verbindet Isolation, Freigaben und Sicherheitssignale mit einer Aufzeichnung jeder Sitzung.",
@@ -124,9 +123,6 @@ const copy = {
     latest: "Aus dem Labor",
     latestTitle: "Aktuelle Forschung und Veröffentlichungen",
     all: "Alle Veröffentlichungen",
-    articleTitle: "Von auditierten Beispielen zu freigegebenen Trainingsdaten",
-    articleText:
-      "Wie Sentinel Garden auf 3.427 auditierte Beispiele gewachsen ist, wie 535 Repositories geprüft und freigegeben wurden und warum Quantum Sentinel-Alpha jetzt 1.871 freigegebene Trainingsbeispiele hat, aber noch kein trainiertes Modell.",
     articleType: "Forschungsnotiz",
     read: "Forschungsnotiz lesen",
     fpTitle:
@@ -346,33 +342,22 @@ export function LocalizedHomePage({ locale }: { locale: Locale }) {
         <div className={styles.journal}>
           <div className={styles.notes}>
             <Link
-              href={path(
-                "/resources/publications/from-audited-records-to-approved-training-data",
-              )}
+              href={path(sentinelAlphaNote.href)}
               className={styles.feature}
               data-reveal
             >
               <figure className={styles.figure} aria-hidden="true">
-                <div className={styles.bars}>
-                  <div>
-                    <i style={{ height: "100%" }} />
-                    <span>{t(locale, "Audited")}</span>
-                    <strong>{t(locale, "3,427")}</strong>
-                  </div>
-                  <div>
-                    <i style={{ height: `${(1464 / 3427) * 100}%` }} />
-                    <span>{t(locale, "Approved")}</span>
-                    <strong>{t(locale, "1,464")}</strong>
-                  </div>
-                </div>
+                <SentinelResultsArt locale={locale} />
                 <figcaption>
-                  {t(locale, "From audited records to approved training data")}
+                  {locale === "en"
+                    ? "Recall on Garden v6 development"
+                    : "Recall im Garden-v6-Entwicklungssatz"}
                 </figcaption>
               </figure>
               <div className={styles.featureCopy}>
                 <p className="kicker">{c.articleType}</p>
-                <h3>{c.articleTitle}</h3>
-                <p>{c.articleText}</p>
+                <h3>{t(locale, sentinelAlphaNote.title)}</h3>
+                <p>{t(locale, sentinelAlphaNote.summary)}</p>
                 <span className="text-link">{c.read}</span>
               </div>
             </Link>

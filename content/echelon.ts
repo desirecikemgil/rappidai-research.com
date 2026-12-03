@@ -27,7 +27,7 @@ export const echelonPreview = {
     eyebrow: "The next Quantum",
     title: "What Echelon is designed for",
     description:
-      "Echelon is our German-first language-model research line, targeting approximately 1B parameters trained from scratch. Its plan centers on curated data and controlled training. Sentinel-Alpha is the separate security-model focus.",
+      "Echelon is our German-first language-model research line, targeting approximately 1B parameters trained from scratch. Its plan centers on curated data and controlled training. Quantum Sentinel Alpha is our separate line of code-security research.",
     principles: [
       {
         title: "German first, with English support",

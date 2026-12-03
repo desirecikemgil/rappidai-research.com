@@ -8,8 +8,8 @@ export const deSentinelEngineTranslations: Readonly<Record<string, string>> = {
   "Compare Ghost, Replay and the planned Sentinel Engine.":
     "Ghost, Replay und die geplante Sentinel Engine im Vergleich.",
   "Sentinel Engine — rappidAI Research": "Sentinel Engine — rappidAI Research",
-  "Planned repository-security infrastructure powered by Quantum Sentinel-Alpha. Explore context selection, isolated supporting checks and JSON/SARIF reporting.":
-    "Geplante Infrastruktur zur Repository-Sicherheitsanalyse mit Quantum Sentinel-Alpha: Kontextauswahl, isolierte ergänzende Checks und JSON-/SARIF-Berichte.",
+  "Planned repository-security infrastructure powered by Quantum Sentinel Alpha. Explore context selection, isolated supporting checks and JSON/SARIF reporting.":
+    "Geplante Infrastruktur zur Repository-Sicherheitsanalyse mit Quantum Sentinel Alpha: Kontextauswahl, isolierte ergänzende Checks und JSON-/SARIF-Berichte.",
   "Ghost, Replay and the planned Sentinel Engine: agent infrastructure and repository-oriented code-security analysis from rappidAI Research.":
     "Ghost, Replay und die geplante Sentinel Engine: Infrastruktur für KI-Agenten und Sicherheitsanalyse von Repositories bei rappidAI Research.",
   "Explore Sentinel Engine": "Sentinel Engine ansehen",

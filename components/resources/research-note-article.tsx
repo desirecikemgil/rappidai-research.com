@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import {
+  DiscriminationFigure,
+  EvidenceLink,
+  GenerationFigures,
+  ProgressionFigure,
+} from "@/components/models/sentinel-figures";
 import { DocLayout } from "@/components/layout/doc-layout";
 import { Reveal } from "@/components/motion/reveal";
 import {
@@ -255,6 +261,17 @@ function NoteFigure({
   figure: PublicationFigure;
   locale: Locale;
 }) {
+  if (figure.kind === "sentinel-generation")
+    return (
+      <>
+        <GenerationFigures locale={locale} />
+        <EvidenceLink locale={locale} />
+      </>
+    );
+  if (figure.kind === "sentinel-scores")
+    return <DiscriminationFigure locale={locale} />;
+  if (figure.kind === "sentinel-progression")
+    return <ProgressionFigure locale={locale} />;
   return (
     <figure className="note-figure">
       <figcaption className="note-figure-head">

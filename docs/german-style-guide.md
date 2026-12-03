@@ -14,7 +14,7 @@ the English, but natural German. Use this guide for every new or changed German 
    Planned stays planned, target stays target, "not published" stays not published, smoke test stays
    smoke test, preflight stays preflight. Never imply a model was trained, released, benchmarked or
    licensed when the English does not. Keep every hedge ("vorläufig", "geplant", "nicht belegt" …).
-3. **Do not touch:** product/model names (Quantum, Sentinel-Alpha, Echelon, Echelon Base/Chat,
+3. **Do not touch:** product/model names (Quantum, Quantum Sentinel Alpha, Echelon, Echelon Base/Chat,
    quantum-1-pilot, quantum-1.6-pilot, Ghost, Replay, GhostBench, Garden, rappidAI), code,
    commands, CLI flags, file names, paths, URLs, hashes, version numbers, uppercase decision labels
    (ALLOW, DENY, SHADOW, ASK), R0–R4, GGUF, F16, SHA-256, FineWeb2-HQ, Qwen3.5-9B, Hugging Face,

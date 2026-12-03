@@ -29,12 +29,10 @@ review before sharing. Prompt signals and decoy access do not prove intent.
 Containment affects subsequent decisions and does not revoke established
 connections. Follow Ghost's own threat model and private security policy.
 
-### Quantum Sentinel-Alpha
+### Quantum Sentinel Alpha
 
-As reviewed on 24 November 2026, the foundation is selected, the QLoRA
-pipeline is implemented and 1,464 Sentinel Garden records are approved for
-training by the project owner, but no model has been trained or evaluated. The earlier October Alpha target has passed; no revised date is announced.
-Future findings and patches require expert review, location/CWE/evidence checks
+The selected E2 checkpoint is trained and has historical development results. Independent release qualification and weight redistribution clearance remain open.
+Generated findings and patches require expert review, location/CWE/evidence checks
 and independent verification. A no-finding or abstention answer cannot certify
 secure code. Review only authorized systems and protect private source material.
 Generated coding-regression solutions now run in disposable, digest-pinned

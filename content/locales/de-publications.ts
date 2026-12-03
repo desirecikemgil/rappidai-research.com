@@ -9,8 +9,8 @@ export const dePublicationTranslations: Readonly<Record<string, string>> = {
   "AI security / vulnerability detection":
     "KI-Sicherheit / Schwachstellenerkennung",
   "24 October 2026": "24. Oktober 2026",
-  "This research note is a technical analysis of published research and of rappidAI's development plan. It reports no new experiment, dataset or benchmark, and no detection performance of Quantum Sentinel-Alpha has been measured or published.":
-    "Diese Forschungsnotiz ist eine technische Analyse veröffentlichter Forschung und des Entwicklungsplans von rappidAI. Sie berichtet über kein neues Experiment, keinen Datensatz und keinen Benchmark. Für Quantum Sentinel-Alpha wurde bislang keine Erkennungsleistung gemessen oder veröffentlicht.",
+  "This research note is a technical analysis of published research and of rappidAI's development plan. It reports no new experiment, dataset or benchmark, and no detection performance of Quantum Sentinel Alpha has been measured or published.":
+    "Diese Forschungsnotiz ist eine technische Analyse veröffentlichter Forschung und des Entwicklungsplans von rappidAI. Sie berichtet über kein neues Experiment, keinen Datensatz und keinen Benchmark. Für Quantum Sentinel Alpha wurde bislang keine Erkennungsleistung gemessen oder veröffentlicht.",
   "The reliability problem": "Die Frage der Zuverlässigkeit",
   "Language models are increasingly used to read source code and point to potential security weaknesses: in code-review assistants, in pull-request automation and as an additional layer next to static analysis. They can read unfamiliar code, take naming and intent into account and explain a finding in plain language. Whether the finding is correct is a separate question.":
     "Sprachmodelle lesen zunehmend Quellcode und weisen auf mögliche Sicherheitslücken hin: in Assistenten für Code-Reviews, in der Automatisierung von Pull Requests und als zusätzliche Ebene neben der statischen Analyse. Sie können unbekannten Code lesen, Benennungen und Absichten berücksichtigen und einen Befund verständlich erklären. Ob der Befund stimmt, ist eine andere Frage.",
@@ -174,10 +174,10 @@ export const dePublicationTranslations: Readonly<Record<string, string>> = {
   "C · reports nothing": "C · keine Meldung",
   "95.0%": "95,0 %",
   "0.0%": "0,0 %",
-  "Research direction: Quantum Sentinel-Alpha":
-    "Forschungsrichtung: Quantum Sentinel-Alpha",
-  "Quantum Sentinel-Alpha is rappidAI Research's security-specialised code model in development, designed as a second security reviewer for repositories, pull requests and diffs. The questions in this note are central to it: its published development plan lists false-positive rejection, recognising similar-looking safe code as benign and abstaining instead of inventing a vulnerability, among its training objectives [16].":
-    "Quantum Sentinel-Alpha ist das auf Sicherheit spezialisierte Code-Modell von rappidAI Research, das sich in Entwicklung befindet. Es ist als zweiter Sicherheitsprüfer für Repositories, Pull Requests und Diffs konzipiert. Die Fragen dieser Notiz sind dafür zentral: Der veröffentlichte Entwicklungsplan nennt das Erkennen von Fehlalarmen – ähnlich aussehenden sicheren Code als harmlos einzustufen und sich lieber zu enthalten, als eine Schwachstelle zu erfinden – als eines der Trainingsziele [16].",
+  "Research direction: Quantum Sentinel Alpha":
+    "Forschungsrichtung: Quantum Sentinel Alpha",
+  "Quantum Sentinel Alpha is rappidAI Research's security-specialised code model in development, designed as a second security reviewer for repositories, pull requests and diffs. The questions in this note are central to it: its published development plan lists false-positive rejection, recognising similar-looking safe code as benign and abstaining instead of inventing a vulnerability, among its training objectives [16].":
+    "Quantum Sentinel Alpha ist das auf Sicherheit spezialisierte Code-Modell von rappidAI Research, das sich in Entwicklung befindet. Es ist als zweiter Sicherheitsprüfer für Repositories, Pull Requests und Diffs konzipiert. Die Fragen dieser Notiz sind dafür zentral: Der veröffentlichte Entwicklungsplan nennt das Erkennen von Fehlalarmen – ähnlich aussehenden sicheren Code als harmlos einzustufen und sich lieber zu enthalten, als eine Schwachstelle zu erfinden – als eines der Trainingsziele [16].",
   "Its current state has to be stated precisely. The primary foundation candidate is Qwen3.5-9B; the final choice follows an internal security bake-off against Qwen3.5-4B. Alpha is a development target for October 2026, not a release. No Sentinel weights, evaluation results or hardware measurements have been published, so no statement about its false positive rate can be made [16]. Table 3 separates the elements discussed here by status.":
     "Der aktuelle Stand muss genau benannt werden. Hauptkandidat für das Ausgangsmodell ist Qwen3.5-9B; die endgültige Wahl folgt einem internen Sicherheitsvergleich mit Qwen3.5-4B. Alpha ist ein Entwicklungsziel für Oktober 2026, keine Veröffentlichung. Es sind weder Sentinel-Gewichte noch Evaluationsergebnisse oder Hardwaremessungen veröffentlicht. Über die Fehlalarmrate lässt sich deshalb keine Aussage treffen [16]. Tabelle 3 ordnet die hier besprochenen Elemente nach ihrem Stand.",
   "Context-aware analysis": "Kontextbewusste Analyse",
@@ -198,8 +198,8 @@ export const dePublicationTranslations: Readonly<Record<string, string>> = {
   "Table 3": "Tabelle 3",
   "Status of the Sentinel-Alpha elements discussed in this note":
     "Stand der in dieser Notiz besprochenen Sentinel-Alpha-Elemente",
-  "Status as published on the Quantum Sentinel-Alpha model page on 24 October 2026. No component is documented as implemented and evaluated.":
-    "Stand laut Modellseite von Quantum Sentinel-Alpha am 24. Oktober 2026. Keine Komponente ist als implementiert und evaluiert dokumentiert.",
+  "Status as published on the Quantum Sentinel Alpha model page on 24 October 2026. No component is documented as implemented and evaluated.":
+    "Stand laut Modellseite von Quantum Sentinel Alpha am 24. Oktober 2026. Keine Komponente ist als implementiert und evaluiert dokumentiert.",
   Basis: "Grundlage",
   "False-positive rejection and abstention":
     "Erkennen von Fehlalarmen und Enthaltung",
@@ -233,8 +233,8 @@ export const dePublicationTranslations: Readonly<Record<string, string>> = {
   "Which decisions belong to deterministic analysis and human verification, and where does a model add value between them?":
     "Welche Entscheidungen gehören zur deterministischen Analyse und zur Prüfung durch Menschen, und wo bringt ein Modell dazwischen einen Mehrwert?",
   Conclusion: "Fazit",
-  "Reliable security analysis requires more than identifying suspicious code patterns. A useful finding states what is vulnerable, why the conditions for exploitation hold and how certain the analysis is, and measuring that requires test data in which safe code looks dangerous. These are the questions rappidAI Research intends to study with Quantum Sentinel-Alpha. Results will be reported with the same separation between goals, methods and measured evidence as this note.":
-    "Zuverlässige Sicherheitsanalyse erfordert mehr, als verdächtige Codemuster zu erkennen. Ein nützlicher Befund benennt, was verwundbar ist, warum die Bedingungen für eine Ausnutzung erfüllt sind und wie sicher die Analyse ist. Um das zu messen, braucht es Testdaten, in denen auch sicherer Code gefährlich aussieht. Diesen Fragen will rappidAI Research mit Quantum Sentinel-Alpha nachgehen. Ergebnisse werden mit derselben Trennung von Zielen, Methoden und gemessenen Belegen berichtet wie in dieser Notiz.",
+  "Reliable security analysis requires more than identifying suspicious code patterns. A useful finding states what is vulnerable, why the conditions for exploitation hold and how certain the analysis is, and measuring that requires test data in which safe code looks dangerous. These are the questions rappidAI Research intends to study with Quantum Sentinel Alpha. Results will be reported with the same separation between goals, methods and measured evidence as this note.":
+    "Zuverlässige Sicherheitsanalyse erfordert mehr, als verdächtige Codemuster zu erkennen. Ein nützlicher Befund benennt, was verwundbar ist, warum die Bedingungen für eine Ausnutzung erfüllt sind und wie sicher die Analyse ist. Um das zu messen, braucht es Testdaten, in denen auch sicherer Code gefährlich aussieht. Diesen Fragen will rappidAI Research mit Quantum Sentinel Alpha nachgehen. Ergebnisse werden mit derselben Trennung von Zielen, Methoden und gemessenen Belegen berichtet wie in dieser Notiz.",
   "OWASP Foundation project documentation":
     "Projektdokumentation der OWASP Foundation",
   "OWASP Benchmark: test-case design and scoring":
@@ -242,8 +242,8 @@ export const dePublicationTranslations: Readonly<Record<string, string>> = {
   "Juliet test suite 1.3 release notes":
     "Release Notes der Juliet-Testsuite 1.3",
   "Juliet C/C++ 1.3 test suite": "Juliet-Testsuite C/C++ 1.3",
-  "Quantum Sentinel-Alpha: model page and development plan":
-    "Quantum Sentinel-Alpha: Modellseite und Entwicklungsplan",
+  "Quantum Sentinel Alpha: model page and development plan":
+    "Quantum Sentinel Alpha: Modellseite und Entwicklungsplan",
   "rappidAI Research website, reviewed 24 October 2026":
     "Website von rappidAI Research, geprüft am 24. Oktober 2026",
   References: "Quellen",
@@ -257,6 +257,6 @@ export const dePublicationTranslations: Readonly<Record<string, string>> = {
   "The False Positive Problem": "Das False-Positive-Problem",
   "The False Positive Problem in AI Vulnerability Detection — rappidAI Research":
     "Das False-Positive-Problem bei der KI-gestützten Erkennung von Schwachstellen — rappidAI Research",
-  "A research note on why AI-based vulnerability detection struggles to separate exploitable weaknesses from harmless code, with hard negatives, evaluation metrics and the Quantum Sentinel-Alpha research direction.":
-    "Eine Forschungsnotiz dazu, warum KI-gestützte Schwachstellenerkennung ausnutzbare Schwachstellen nur schwer von harmlosem Code trennt: mit Hard Negatives, Evaluationsmetriken und der Forschungsrichtung von Quantum Sentinel-Alpha.",
+  "A research note on why AI-based vulnerability detection struggles to separate exploitable weaknesses from harmless code, with hard negatives, evaluation metrics and the Quantum Sentinel Alpha research direction.":
+    "Eine Forschungsnotiz dazu, warum KI-gestützte Schwachstellenerkennung ausnutzbare Schwachstellen nur schwer von harmlosem Code trennt: mit Hard Negatives, Evaluationsmetriken und der Forschungsrichtung von Quantum Sentinel Alpha.",
 };

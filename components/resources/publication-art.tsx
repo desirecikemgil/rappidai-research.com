@@ -1,3 +1,5 @@
+import { sentinelEvidence } from "@/content/sentinel";
+import { percent } from "@/components/models/sentinel-figures";
 import type { PublicationSlug } from "@/content/types";
 import { t, type Locale } from "@/lib/i18n";
 
@@ -12,6 +14,8 @@ export function PublicationArt({
   slug: PublicationSlug;
   locale: Locale;
 }) {
+  if (slug === "decision-aware-training-for-code-security")
+    return <SentinelResultsArt locale={locale} />;
   if (slug === "false-positive-problem-in-ai-vulnerability-detection")
     return <DetectionOutcomesArt locale={locale} />;
   if (slug === "building-a-vulnerability-fix-dataset-you-can-check")
@@ -63,6 +67,17 @@ export function ApprovedDataArt({ locale }: { locale: Locale }) {
       <span>{t(locale, "3,427")}</span>
       <div style={{ width: "43%" }} />
       <span>{t(locale, "1,464")}</span>
+    </div>
+  );
+}
+
+export function SentinelResultsArt({ locale }: { locale: Locale }) {
+  const values = sentinelEvidence.generation.metrics.recall;
+  return (
+    <div className="research-token-figure" aria-hidden="true">
+      <span>{percent(locale, values.foundation)}</span>
+      <div />
+      <span>{percent(locale, values.e2)}</span>
     </div>
   );
 }

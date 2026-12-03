@@ -28,7 +28,7 @@ export const navigationGroups = [
       "A security-specialized model in development, the Echelon model line and two public pilot releases.",
     items: [
       {
-        label: "quantum-sentinel-alpha",
+        label: "Quantum Sentinel Alpha",
         href: "/models/quantum-sentinel-alpha",
         description: "Security-specialized code model · Alpha in development",
       },
@@ -174,6 +174,10 @@ export const documentationNavigation = [
     items: [
       { label: "Evidence ledger", href: "/research" },
       { label: "Publications", href: "/resources/publications" },
+      {
+        label: "Decision-aware training",
+        href: "/resources/publications/decision-aware-training-for-code-security",
+      },
       {
         label: "Approved training data",
         href: "/resources/publications/from-audited-records-to-approved-training-data",

@@ -61,10 +61,10 @@ export const reproducibilityWorkflows = {
 export const sentinelDataGovernance = {
   title: "Sentinel Garden: records you can check",
   introduction:
-    "Sentinel uses its own source-code data pipeline, separate from the FineWeb2-HQ corpus documented below for the language-model experiments. The sections explain what a record is, how it is checked and which records are approved for training. Figures reflect Sentinel Garden v3 in the Sentinel repository reviewed on 24 November 2026.",
+    "Sentinel Garden v6 supplied the approved training data for Quantum Sentinel Alpha. The earlier Garden v3 snapshot below documents how the pipeline, audits and source approvals developed.",
   sections: [
     {
-      title: "Current data and evaluation record",
+      title: "Historical Garden v3 data and evaluation record",
       paragraphs: [
         "The reviewed Sentinel registry lists nine sources. Three of them, the GitHub Advisory Database, OSV and the upstream fix commits, are approved for training by the project owner; the other six stay evaluation-only or unapproved. Sentinel Garden v3 has built 4,200 records from real advisories and accepted 3,427 of them; 1,464 records from 533 approved repositories are training-approved. Public accessibility alone does not authorize collection, training or redistribution.",
         "QuickEval v1 contains 37 vulnerable, 34 hard-negative and 15 abstention cases across Python, JavaScript/TypeScript and Go. These clean-room synthetic cases and the 16 Python coding-regression tasks are evaluation-only, and every Garden record is checked for overlap with them. No imported public benchmark cases or private holdout are reported.",
@@ -171,11 +171,11 @@ export const sentinelDataGovernance = {
       ],
     },
     {
-      title: "Training pipeline: ready, with approved data, not yet run",
+      title: "Training pipeline and the selected checkpoint",
       paragraphs: [
-        "The QLoRA pipeline fine-tunes Qwen3.5-9B at its pinned revision with a 4-bit NF4 base and bf16 compute. LoRA rank 16 adapters cover the 200 linear modules of the real architecture, 24 Gated DeltaNet and 8 full-attention layers, about 40.1 million trainable parameters. The loss covers only the model's reply; examples longer than the context limit are dropped, never truncated.",
-        "The first run trains vulnerability detection and patch generation: 1,331 detection and 540 patch examples for training, 133 and 54 for validation. With the pinned tokenizer no example exceeds the 4,096-token limit; the median is 764 tokens, the longest has 2,918, and one epoch covers about 1.73 million tokens.",
-        "Before training starts, the loader checks that every record is approved and still passes the governance gate, that its label, content and supervision hashes match the manifest and that no repository is shared with validation, the holdout or the quarantine. Checkpoints record the data and configuration they were trained on and cannot be resumed with different inputs. The dry run on the approved data passes. The pipeline has not been run on the real model; that requires approved GPU time.",
+        "The selected run fine-tuned Ornith-1.5-9B with an NF4 base and BF16 compute. LoRA rank 16 adapters cover 200 projections. E2 increases the detection decision-token weight tenfold.",
+        "The approved Sentinel Garden v6 corpus was used for both detection and patch supervision. The model page links the versioned task and language counts.",
+        "The loader verifies approval, labels and supervision hashes against the manifest and checks split isolation. The release workflow binds the full-cohort E2 step 200 checkpoint to its calibration before BF16 export.",
       ],
       sources: [
         {
@@ -216,7 +216,7 @@ export const responsibleUseBoundaries = {
     {
       title: "Sentinel: verify findings before acting",
       paragraphs: [
-        "Sentinel-Alpha has no trained model or release. Treat future vulnerability findings and patches as candidates for expert review. Require code location, CWE, supporting evidence and independent verification; an abstention or no-finding response does not establish that code is secure.",
+        "Quantum Sentinel Alpha is a trained research checkpoint pending publication of its weights. Its findings and patches require expert review. A no-finding decision or abstention cannot establish that code is secure.",
         "Review only repositories and systems for which permission exists. Protect private source code and credentials. Generated coding-regression solutions run in disposable, digest-pinned containers with network disabled, a read-only root filesystem and resource limits; failed isolation checks stop the run. Containers still share the host kernel.",
       ],
       sources: [

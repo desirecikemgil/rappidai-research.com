@@ -1,6 +1,5 @@
 "use client";
 
-import { SentinelCard } from "./sentinel-preview";
 import { EchelonCard } from "./echelon-card";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -67,9 +66,7 @@ export function ModelIndex({ locale = "en" }: { locale?: Locale }) {
 
       <div className="model-catalog mt-8" aria-live="polite">
         {visibleModels.map((model) =>
-          model.slug === "quantum-sentinel-alpha" ? (
-            <SentinelCard key={model.slug} locale={locale} />
-          ) : model.slug === "quantum-1-echelon" ? (
+          model.slug === "quantum-1-echelon" ? (
             <EchelonCard key={model.slug} locale={locale} />
           ) : (
             <article key={model.slug} className="model-index-row group">
